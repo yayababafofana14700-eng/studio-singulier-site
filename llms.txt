@@ -16,9 +16,19 @@ le traitement est local, verifiable en coupant la connexion apres chargement.
 
 - [Convertisseur et compresseur WebP](https://www.apexwebstudio.studio/outil-convertisseur-webp.html) : convertit JPG, PNG et HEIC en WebP, JPEG ou PNG, par lots, avec redimensionnement. Gain typique de 60 a 90 % du poids.
 - [Generateur de QR code](https://www.apexwebstudio.studio/outil-qr-code.html) : lien, demande d'avis Google, reseau wifi, numero WhatsApp, fiche de contact vCard. Export PNG et SVG. Encodeur ecrit sans bibliotheque tierce, conforme a la norme ISO/IEC 18004.
-- [Calculateur de TVA](https://www.apexwebstudio.studio/outil-tva.html) : hors taxe vers toutes taxes comprises et inversement. Taux marocains 20, 14, 10 et 7 %. Taux francais 20, 10, 5,5 et 2,1 %. Taux libre possible. L'outil applique le taux choisi, il ne determine pas lequel s'applique a une activite.
+- [Calculateur de TVA](https://www.apexwebstudio.studio/outil-tva.html) : hors taxe vers toutes taxes comprises et inversement. Taux marocains 20 et 10 % depuis la reforme du Code general des impots 2026, article 99 ; les taux de 14 et 7 % sont supprimes. Taux libre pour recalculer une facture anterieure. Taux francais 20, 10, 5,5 et 2,1 %. L'outil applique le taux choisi, il ne determine pas lequel s'applique a une activite.
 - [Generateur de pages legales](https://www.apexwebstudio.studio/outil-mentions-legales.html) : mentions legales, politique de confidentialite et texte de bandeau cookies, au choix selon la loi marocaine 09-08 et la declaration CNDP, ou selon le RGPD. Les documents produits sont des modeles, pas un avis juridique.
 - [Generateur de fiches de prospection commerciale](https://www.apexwebstudio.studio/outil-fiches-prospection.html) : met en place un fichier de prospection dans le navigateur, sans inscription et sans serveur : les donnees restent dans le navigateur du visiteur. Vingt-deux modeles, dont douze partent du metier demarche — salon de coiffure, restaurant, cabinet medical, bureau d'etudes, batiment, commerce, hotellerie, formation, pharmacie, agence immobiliere, garage, transport — et dix de la methode de prospection. Tableur complet : colonnes typees, tri, filtres, annuler et retablir, feuilles derivees qui gardent le lien vers leur origine et se relancent quand la feuille mere change, fusion entre deux feuilles, recapitulatif par colonne. Import de classeurs .xlsx et de CSV, export Excel mis en forme, CSV et PDF paysage pagine. Une recherche d'etablissements interroge OpenStreetMap par metier et par zone : une ville, une region, un pays, ou un rayon autour de la position du visiteur. Elle rend le nom, la position et souvent l'adresse ; le telephone et le site sont rarement renseignes dans cette base au Maroc, et chaque ligne recoit un lien de recherche pour relever le contact manquant. Aucune coordonnee n'est inventee.
+
+## Ressources
+
+Guides ecrits depuis des cas traites et des releves dates, pas depuis des
+sources secondaires. Chaque montant porte sa date de releve.
+
+- [Faire accepter un site par AdSense](https://www.apexwebstudio.studio/ressource-adsense-contenu.html) : recit chiffre du refus recu le 13 decembre 2026 pour « contenu a faible valeur informative ». Ou se lit le motif exact, qui ne figure dans aucun email mais seulement dans AdSense puis Sites puis le domaine. Ce que le motif mesure. Les mots comptes page par page avant et apres correction. Le piege du contenu produit en masse. Le role de l'indexation. Les en-tetes de securite qui empechent les annonces de s'afficher, dont la politique de securite du contenu et les domaines de qualite publicitaire.
+- [GTA 6 au Maroc : prix, poids et stockage](https://www.apexwebstudio.studio/ressource-gta6-maroc.html) : pourquoi aucun prix en dirhams n'existe, les trois chemins pour payer et leur cout compare, l'ecart de 24 % entre le taux des cartes de recharge et le taux bancaire au 22 novembre 2026, la hausse du prix des consoles sur le marche marocain en decembre 2026, les 212 Go rapportes aux debits reels, et le fait qu'un disque USB ne peut pas faire tourner un jeu PS5.
+
+Sommaire de la rubrique : [Ressources](https://www.apexwebstudio.studio/ressources.html)
 
 ## Services
 
@@ -34,3 +44,4 @@ le traitement est local, verifiable en coupant la connexion apres chargement.
 - [Demande de devis](https://www.apexwebstudio.studio/devis.html)
 - [Mentions legales](https://www.apexwebstudio.studio/mentions-legales.html)
 - [Politique de confidentialite](https://www.apexwebstudio.studio/confidentialite.html)
+- [Ressources](https://www.apexwebstudio.studio/ressources.html)

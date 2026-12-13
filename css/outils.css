@@ -402,6 +402,9 @@
 .outil-carte-pied .arrow{transition:transform .22s var(--ease);}
 .outil-carte:hover .arrow{transform:translateX(4px);}
 
+.o-meta{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+.o-meta .o-etiquette{align-self:auto;}
+.o-duree{color:var(--fg-faint); font-size:.78rem; letter-spacing:.01em;}
 .o-etiquette{
   align-self:flex-start;
   padding:3px 9px;
