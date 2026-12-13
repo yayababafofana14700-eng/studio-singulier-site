@@ -34,6 +34,7 @@ body{
 [data-fond="c"] .drift,[data-fond="c"] .lueur{display:block;}
 [data-fond="d"] .maille,[data-fond="d"] .trame,[data-fond="d"] .voile{display:block;}
 [data-fond="e"] .photo,[data-fond="e"] .voile{display:block;}
+[data-fond="f"] .shader,[data-fond="f"] .voileF{display:block;}
 
 h1{
   font-family:'Cabinet Grotesk','Satoshi',sans-serif; font-weight:800;
@@ -146,6 +147,22 @@ h1 em{font-style:normal; color:var(--signal);}
   linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.5) 64%, var(--bg) 97%),
   linear-gradient(90deg, rgba(14,15,17,.93) 0%, rgba(14,15,17,.78) 38%, rgba(14,15,17,.38) 68%, rgba(14,15,17,.2) 100%);}
 
+/* ======================================================================
+   F — SATIN WEBGL  (21st.dev, « Red, Black, Vanilla » de Michal Wlazlo,
+   licence MIT, GLSL repris tel quel, palette remplacee par la notre)
+   ====================================================================== */
+[data-fond="f"] .shader{inset:0;}
+.fond-canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+[data-fond="f"] .voileF{inset:0; background:
+  radial-gradient(135% 95% at 16% 22%, rgba(14,15,17,.62) 0%, rgba(14,15,17,.3) 58%, rgba(14,15,17,.72) 100%);}
+/* Sans WebGL, sous 900 px ou en mouvement reduit, le script ne pose aucun
+   canvas : on montre alors l'aurore conique a la place d'un cadre vide. */
+[data-fond="f"] .shader:not(.shader-actif) ~ .voileF{display:none;}
+[data-fond="f"] .shader:not(.shader-actif){background:
+  conic-gradient(from 0deg, var(--bg) 0deg, var(--signal-dim) 48deg, var(--bg) 110deg,
+    #2A1C18 170deg, var(--signal) 232deg, var(--bg) 300deg, var(--bg) 360deg);
+  filter:blur(110px); opacity:.5;}
+
 /* ---------- barre de choix ---------- */
 .barre{
   position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:60;
@@ -194,6 +211,8 @@ h1 em{font-style:normal; color:var(--signal);}
   <div class="lueur"></div>
   <div class="maille"></div><div class="trame"></div>
   <img class="photo" src="assets/hero-casablanca.webp" alt="" width="1344" height="768">
+  <div class="shader" data-fond-shader></div>
+  <div class="voileF"></div>
   <div class="voile"></div>
 </div>
 <div class="grain" aria-hidden="true"></div>
@@ -220,7 +239,9 @@ var FONDS = [
   {k:'d', n:'D · Maille + grain',  s:'Technique relevée dans le guide',
    t:'radiales + grain DANS la surface (filtre SVG)', p:'0 octet', c:'filtre SVG animé — lourd sur petit GPU'},
   {k:'e', n:'E · Photo révélée',   s:'Technique relevée chez aym-automation.com',
-   t:'image + voile en dégradé horizontal', p:'45 Ko', c:'image statique, quasi gratuit'}
+   t:'image + voile en dégradé horizontal', p:'45 Ko', c:'image statique, quasi gratuit'},
+  {k:'f', n:'F · Satin WebGL',     s:'21st.dev — « Red, Black, Vanilla », licence MIT',
+   t:'shader GLSL, satin qui ondule sous la souris', p:'5 Ko', c:'WebGL continu — bureau seulement, ≥ 900 px'}
 ];
 var barre = document.getElementById('barre'), fiche = document.getElementById('fiche');
 FONDS.forEach(function(f){
@@ -247,5 +268,6 @@ addEventListener('keydown', function(e){
   if(e.key === 'ArrowLeft')  pose(FONDS[(i + FONDS.length - 1) % FONDS.length].k);
 });
 </script>
+<script src="js/fond-shader.min.js?v=04231a11"></script>
 </body>
 </html>
