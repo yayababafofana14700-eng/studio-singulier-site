@@ -403,6 +403,12 @@
 .r-carte:hover{transform:translateY(-3px); box-shadow:inset 0 0 0 1px var(--rule-signal);}
 .r-carte:hover::after{opacity:1;}
 .r-carte:focus-visible{box-shadow:inset 0 0 0 1px var(--rule-signal);}
+
+/* Carte d'annonce, sans destination : elle ne doit pas se soulever au
+   survol comme un lien, sinon elle promet un clic qui ne vient pas. */
+.r-carte.est-inerte{cursor:default;}
+.r-carte.est-inerte:hover{transform:none; box-shadow:inset 0 0 0 1px var(--rule);}
+.r-carte.est-inerte:hover::after{opacity:0;}
 .r-carte > *{position:relative; z-index:1;}
 
 .r-carte .haut{
