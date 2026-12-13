@@ -107,8 +107,20 @@
 /* ---------- 3. sommaire collant ------------------------------------------
    Construit en JS depuis les <h2> : rien à tenir à la main quand un chapitre
    s'ajoute. Défilement horizontal au doigt sous 900px, barre masquée. */
+/* Le sommaire ne colle pas tant que body porte overflow-y:auto : cette
+   declaration fait de body le scrollport du sommaire, or body ne defile
+   pas — c'est html qui defile. overflow-x:clip clippe l'axe horizontal
+   sans creer de scrollport, donc sticky retrouve la fenetre.
+   La classe est posee par le script, et seulement quand un sommaire
+   existe : aucune page sans sommaire n'est touchee. */
+@supports (overflow:clip){
+  body.r-article{overflow-x:clip; overflow-y:visible;}
+}
+
 .r-chapitres{
-  position:sticky; top:0; z-index:40;
+  /* 72px : hauteur exacte de .site-header, qui est en position:fixed.
+     z-index 30, soit sous l'en-tete (40) et sous la jauge (60). */
+  position:sticky; top:72px; z-index:30;
   margin:0; padding:0;
   background:color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter:saturate(1.4) blur(14px);
@@ -166,7 +178,7 @@
   font-size:clamp(25px, 3.1vw, 38px);
   line-height:1.12; letter-spacing:-.02em;
   text-wrap:balance;
-  scroll-margin-top:118px;
+  scroll-margin-top:140px;
 }
 .r-prose h2::before{
   content:counter(chapitre, decimal-leading-zero);
@@ -205,18 +217,21 @@
    données, toutes noyées dans des phrases. Ici le chiffre devient l'objet
    graphique, et la phrase sa légende. tabular-nums pour que les colonnes
    s'alignent quand plusieurs blocs se suivent. */
+/* Cartes separees plutot qu'une dalle a gouttieres de 1px : avec la dalle,
+   un bloc de 4 chiffres sur une rangee de 3 laissait un pave gris vide. */
 .r-chiffres{
-  display:grid; gap:1px;
-  grid-template-columns:repeat(auto-fit, minmax(176px, 1fr));
+  display:grid; gap:var(--s-2);
+  grid-template-columns:repeat(2, minmax(0, 1fr));
   margin:var(--s-6) 0;
-  background:var(--rule);
-  border:1px solid var(--rule);
-  border-radius:var(--r-media);
-  overflow:hidden;
+}
+@media (min-width:900px){
+  .r-chiffres{grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));}
 }
 .r-chiffre{
   background:var(--bg-2);
-  padding:var(--s-4) var(--s-4) var(--s-5);
+  border:1px solid var(--rule);
+  border-radius:var(--r-media);
+  padding:var(--s-4) var(--s-3) var(--s-5);
   display:flex; flex-direction:column; gap:var(--s-1);
 }
 .r-chiffre .v{
@@ -425,6 +440,10 @@
   font-size:clamp(26px, 3vw, 36px); line-height:1; letter-spacing:-.03em;
   color:var(--fg); font-variant-numeric:tabular-nums;
 }
+.r-carte .preuve b em{
+  font-style:normal; font-size:.5em; letter-spacing:-.01em;
+  color:var(--fg-faint); margin-left:2px;
+}
 .r-carte .preuve span{font-size:var(--t-xs); color:var(--fg-faint); line-height:1.4;}
 
 /* ---------- 12. révélations ----------------------------------------------
@@ -450,7 +469,7 @@ html.js-r .r-monte.est-vu{opacity:1; transform:none;}
 /* ---------- 13. petits écrans --------------------------------------------*/
 @media (max-width:640px){
   .r-tete::before{background-size:44px 44px;}
-  .r-prose h2{scroll-margin-top:104px;}
+  .r-prose h2{scroll-margin-top:128px;}
   .r-chiffre{padding:var(--s-3) var(--s-3) var(--s-4);}
   .r-etapes li{padding-left:calc(var(--s-5) + var(--s-2));}
   .r-citation{font-size:var(--t-lead);}

@@ -20,6 +20,13 @@
 
   if(aIO) doc.classList.add('js-r');
 
+  /* Debloque position:sticky pour le sommaire — voir le commentaire de
+     body.r-article dans css/ressources.css. Pose uniquement sur une page
+     qui porte un sommaire. */
+  if(document.querySelector('[data-r-chapitres]')){
+    document.body.classList.add('r-article');
+  }
+
   /* ---------------------------------------------------------------------
      1. JAUGE DE LECTURE
      Rapportée au corps de l'article, pas à la page : une jauge qui compte
