@@ -27,24 +27,40 @@
   if (!hote) return;
 
   var LARGEUR_MINI = 900;
-  if (window.innerWidth < LARGEUR_MINI) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* La largeur etait jugee une seule fois, au chargement. Une fenetre
+     ouverte etroite puis agrandie n'obtenait jamais le shader, et un volet
+     de previsualisation qui applique sa taille apres le chargement non plus.
+     On attend donc le seuil au lieu de le constater. */
+  if (window.innerWidth < LARGEUR_MINI) {
+    var guette = function () {
+      if (window.innerWidth < LARGEUR_MINI) return;
+      window.removeEventListener('resize', guette);
+      demarre();
+    };
+    window.addEventListener('resize', guette);
+    return;
+  }
+  demarre();
+
+  function demarre() {
 
   /* Palette Studio Singulier. Quatre arrets, du plus sombre au plus clair :
      c'est l'ecart entre le premier et le dernier qui fait le satin. Le clair
      reste chaud et sourd — un creme franc laverait le texte pose dessus. */
   var COULEURS = [
-    [0.055, 0.059, 0.067],   /* #0E0F11  fond          */
-    [0.165, 0.071, 0.047],   /* #2A120C  braise sombre */
-    [0.757, 0.227, 0.114],   /* #C13A1D  signal-dim    */
-    [0.941, 0.706, 0.569]    /* #F0B491  eclat chaud   */
+    [0.043, 0.047, 0.055],   /* #0B0C0E  noir          */
+    [0.071, 0.078, 0.090],   /* #121417  noir leve     */
+    [0.549, 0.180, 0.078],   /* #8C2E14  braise sombre */
+    [0.910, 0.384, 0.184]    /* #E8622F  signal        */
   ];
 
   var P = {
     colorCount: 4,
     scale: 1.5, intensity: 0.55, paramA: 0.5, warp: 0.0,
-    detail: 2.4, contrast: 1.005, brightness: -0.02, saturation: 1.0,
-    hue: 0.0, vignette: 0.34, blur: 0.0, grain: 0.042,
+    detail: 2.4, contrast: 1.06, brightness: -0.07, saturation: 0.94,
+    hue: 0.0, vignette: 0.46, blur: 0.0, grain: 0.042,
     seed: 1.0, rotate: 0.0, offsetX: 0.0, offsetY: 0.0, drift: 0.0,
     cursorEffect: 2.0, cursorStrength: 1.0, cursorRadius: 0.202,
     oklab: 0.0, timeScale: 0.613
@@ -425,4 +441,5 @@ void main() {
 
   remesure();
   hote.classList.add('shader-actif');
+  } /* fin demarre */
 })();
