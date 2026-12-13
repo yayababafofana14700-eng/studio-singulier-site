@@ -110,6 +110,54 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Faut-il une application pour lire la carte ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non, ni pour vous ni pour la personne en face. Le téléphone lit la puce nativement, comme un badge de transport. Sur iPhone c'est natif depuis l'iPhone 7, en approchant le haut du téléphone ; sur Android l'antenne est plutôt au milieu du dos et le NFC doit être activé dans les réglages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que se passe-t-il si le téléphone ne lit pas le NFC ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Un QR code est imprimé au dos et ouvre exactement la même page. Il fonctionne sur tout appareil doté d'un appareil photo. En pratique, les échecs de lecture NFC viennent surtout d'une coque épaisse, d'un portefeuille aimanté, ou du NFC désactivé."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je changer mes coordonnées après impression ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, c'est tout l'intérêt. La puce contient l'adresse d'une page, pas vos coordonnées. Vous modifiez la page, et les cartes déjà distribuées pointent vers la version à jour. Une carte papier, elle, devient fausse le jour où vous changez de numéro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La carte s'use-t-elle, ou a-t-elle une pile ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas de pile : la puce est alimentée par le champ du téléphone, le temps de la lecture. Ce qui s'use, c'est la carte elle-même, comme tout objet transporté en poche. Une puce pliée ou percée cesse de fonctionner, mais le QR code du dos prend le relais."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "La page de contact m'appartient-elle ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elle doit. Une page hébergée sous le domaine d'un service tiers disparaît le jour où vous cessez de payer, et toutes vos cartes imprimées deviennent inutilisables d'un coup. Sous votre propre domaine, vous gardez la main."
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="css/fonts.min.css?v=febdbe34">
 
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
@@ -118,6 +166,7 @@
 <link rel="stylesheet" href="css/patron-service.min.css?v=9f914e82">
 <link rel="stylesheet" href="css/scenes.min.css?v=23ef3e8c">
 <link rel="stylesheet" href="css/page-services.min.css?v=4a01d3e3">
+<link rel="stylesheet" href="css/outils.min.css?v=b4775eab">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9344973454063626" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -297,6 +346,66 @@
      Remplace le tableau a trois onglets qui vivait ici : il faisait doublon
      avec la page devis, seule a le porter desormais. Ce qui reste est une
      invitation, pas un formulaire — le visiteur choisit d y aller. -->
+<section class="section rule-top reveal" aria-labelledby="rep-title">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="eyebrow">Repères</p>
+      <h2 data-split id="rep-title">Comment fonctionne une carte NFC, vraiment.</h2>
+    </div>
+    <div class="o-prose">
+      <h3>Comment la carte parle au téléphone</h3>
+      <p>La puce ne contient pas vos coordonnées : elle contient une adresse web, qui pointe vers une page de contact. Le téléphone lit cette adresse sans contact, comme il lit un badge de transport, et propose de l'ouvrir. Aucune application à installer de part et d'autre, aucune pile dans la carte : la puce est alimentée par le champ du téléphone, le temps de la lecture.</p>
+      <p>C'est ce détour par une page qui fait tout l'intérêt. Vous changez de numéro, vous ajoutez un lien WhatsApp, vous corrigez une faute : la page change, les cartes déjà distribuées suivent. Une carte papier, elle, est fausse le jour où vous déménagez.</p>
+
+      <h3>Où c'est pratique, et où ça ne l'est pas</h3>
+      <p>Tous les téléphones ne se comportent pas pareil :</p>
+      <ul>
+        <li><strong>Sur iPhone</strong>, la lecture est native depuis l'iPhone 7 et se fait en approchant le <strong>haut</strong> du téléphone, écran allumé et déverrouillé. Une bannière apparaît, qu'il faut toucher.</li>
+        <li><strong>Sur Android</strong>, l'antenne se trouve plutôt au milieu du dos, et le NFC doit être activé dans les réglages. Il l'est par défaut sur la plupart des appareils récents, pas sur tous.</li>
+        <li><strong>Une coque épaisse ou métallique</strong>, ou un portefeuille aimanté, bloquent la lecture. C'est la première cause d'échec en situation réelle.</li>
+      </ul>
+      <p>C'est pour cette raison qu'un QR code est imprimé au dos. Il ouvre la même page, et il fonctionne sur tout ce qui a un appareil photo, y compris un téléphone sans NFC. Les deux voies pour une seule destination.</p>
+
+      <h3>Ce qui doit se trouver derrière la carte</h3>
+      <p>Une carte NFC qui ouvre une page vide ne vaut pas mieux qu'une carte papier. La page de contact doit :</p>
+      <ul>
+        <li><strong>tenir sur un écran</strong>, sans défilement : nom, fonction, entreprise, et les deux ou trois actions utiles ;</li>
+        <li><strong>proposer l'enregistrement du contact</strong> en un geste, pour que vos coordonnées entrent dans le répertoire plutôt que de rester sur une page qu'on referme ;</li>
+        <li><strong>être sous votre nom de domaine</strong>, pas sur celui d'un service tiers. Une page hébergée chez un prestataire disparaît le jour où vous cessez de payer, et toutes vos cartes imprimées avec ;</li>
+        <li><strong>se charger vite</strong>. Elle s'ouvre en situation : un salon, un comptoir, une poignée de main. Trois secondes d'attente et l'autre personne a rangé son téléphone.</li>
+      </ul>
+
+      <h3>Ce que la carte ne fait pas</h3>
+      <p>Elle ne remplace pas une présence en ligne : elle transmet vos coordonnées à quelqu'un que vous avez déjà rencontré. Pour être trouvé par quelqu'un qui ne vous connaît pas, il faut une <a href="visibilite-locale.html">fiche Google à jour</a> et un <a href="sites-web.html">site</a>.</p>
+      <p>Elle ne compte pas non plus les scans de manière fiable, sauf à ajouter un suivi sur la page, ce qui vous place alors dans le champ de la loi 09-08.</p>
+
+      <h2>Questions fréquentes</h2>
+      <div class="o-faq">
+        <details>
+          <summary>Faut-il une application pour lire la carte&nbsp;?</summary>
+          <p>Non, ni pour vous ni pour la personne en face. Le téléphone lit la puce nativement, comme un badge de transport. Sur iPhone c'est natif depuis l'iPhone 7, en approchant le haut du téléphone ; sur Android l'antenne est plutôt au milieu du dos et le NFC doit être activé dans les réglages.</p>
+        </details>
+        <details>
+          <summary>Que se passe-t-il si le téléphone ne lit pas le NFC&nbsp;?</summary>
+          <p>Un QR code est imprimé au dos et ouvre exactement la même page. Il fonctionne sur tout appareil doté d'un appareil photo. En pratique, les échecs de lecture NFC viennent surtout d'une coque épaisse, d'un portefeuille aimanté, ou du NFC désactivé.</p>
+        </details>
+        <details>
+          <summary>Puis-je changer mes coordonnées après impression&nbsp;?</summary>
+          <p>Oui, c'est tout l'intérêt. La puce contient l'adresse d'une page, pas vos coordonnées. Vous modifiez la page, et les cartes déjà distribuées pointent vers la version à jour. Une carte papier, elle, devient fausse le jour où vous changez de numéro.</p>
+        </details>
+        <details>
+          <summary>La carte s'use-t-elle, ou a-t-elle une pile&nbsp;?</summary>
+          <p>Pas de pile : la puce est alimentée par le champ du téléphone, le temps de la lecture. Ce qui s'use, c'est la carte elle-même, comme tout objet transporté en poche. Une puce pliée ou percée cesse de fonctionner, mais le QR code du dos prend le relais.</p>
+        </details>
+        <details>
+          <summary>La page de contact m'appartient-elle&nbsp;?</summary>
+          <p>Elle doit. Une page hébergée sous le domaine d'un service tiers disparaît le jour où vous cessez de payer, et toutes vos cartes imprimées deviennent inutilisables d'un coup. Sous votre propre domaine, vous gardez la main.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="bd-title">
   <div class="wrap">
     <div class="band-devis">

@@ -110,6 +110,54 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Site mobile ou application : comment choisir ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si vous ne pouvez pas expliquer pourquoi un client rouvrirait l'application trois fois dans le mois, commencez par un site rapide. Une application se justifie par la répétition d'usage : compte client, suivi, réservation, outil de terrain. Pour une vitrine ou un catalogue consulté une fois, elle coûte cher pour rien."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il développer deux fois, pour iOS et Android ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Une base de code commune produit les deux applications, ce qui divise le coût et garde les deux versions identiques. Restent quelques ajustements propres à chaque système, sur les notifications et les conventions d'interface."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qui possède les comptes App Store et Google Play ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vous. Les deux comptes développeur se créent à votre nom, avec vos accès. Une application publiée sous le compte d'un prestataire ne vous appartient pas vraiment : vous ne pouvez ni la mettre à jour ni la transférer sans lui."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apple peut-il refuser mon application ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, et un premier refus n'a rien d'anormal. Les motifs les plus courants : une fonction incomplète, un compte de test qui ne fonctionne pas pour le relecteur, une politique de confidentialité absente, ou une application jugée trop proche d'un simple site encapsulé. Cela se corrige et se représente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que coûte une application une fois livrée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contrairement à un site, elle ne s'arrête pas de coûter. L'abonnement développeur Apple se renouvelle chaque année, sans quoi l'application disparaît du magasin. Et chaque version majeure d'iOS ou d'Android finit par imposer une recompilation. Budgétez la maintenance dès le départ."
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="css/fonts.min.css?v=febdbe34">
 
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
@@ -118,6 +166,7 @@
 <link rel="stylesheet" href="css/patron-service.min.css?v=9f914e82">
 <link rel="stylesheet" href="css/scenes.min.css?v=23ef3e8c">
 <link rel="stylesheet" href="css/page-services.min.css?v=4a01d3e3">
+<link rel="stylesheet" href="css/outils.min.css?v=b4775eab">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9344973454063626" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -314,6 +363,68 @@
      Remplace le tableau a trois onglets qui vivait ici : il faisait doublon
      avec la page devis, seule a le porter desormais. Ce qui reste est une
      invitation, pas un formulaire — le visiteur choisit d y aller. -->
+<section class="section rule-top reveal" aria-labelledby="rep-title">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="eyebrow">Repères</p>
+      <h2 data-split id="rep-title">Avant de faire développer une application.</h2>
+    </div>
+    <div class="o-prose">
+      <h3>Avez-vous besoin d'une application, ou d'un bon site mobile ?</h3>
+      <p>La question mérite d'être posée avant le devis, parce que la mauvaise réponse coûte cher. Une application se justifie quand <strong>l'usage se répète</strong> : un compte client, un suivi de commande, une réservation hebdomadaire, un outil de terrain pour vos équipes. L'icône sur l'écran d'accueil ne vaut que si on la touche souvent.</p>
+      <p>Elle ne se justifie pas pour une vitrine, un catalogue consulté une fois, ou un formulaire de contact. Dans ces cas, un site rapide fait mieux : on y arrive par un lien, sans passer par un magasin, sans télécharger 60 Mo.</p>
+      <p>Le test le plus simple : si vous ne pouvez pas expliquer pourquoi un client reviendrait sur votre application trois fois dans le mois, commencez par le site.</p>
+
+      <h3>Ce que les magasins exigent, et ce que ça implique</h3>
+      <p>Publier n'est pas la dernière étape, c'est une étape à part entière :</p>
+      <ul>
+        <li><strong>Deux comptes développeur</strong>, un par magasin. Chez Apple, l'abonnement se renouvelle chaque année ; chez Google, l'inscription est unique. Les deux se créent à votre nom, jamais au nôtre.</li>
+        <li><strong>Une politique de confidentialité publique</strong>, à une adresse accessible. Les deux magasins la réclament, même pour une application qui ne collecte presque rien.</li>
+        <li><strong>Une déclaration des données collectées</strong>, formulaire à remplir chez Apple comme chez Google, et affichée sur votre fiche.</li>
+        <li><strong>Une relecture humaine chez Apple</strong>, qui peut refuser. Les motifs courants : une fonction incomplète, un compte de test qui ne marche pas, ou une application jugée trop proche d'un simple site encapsulé.</li>
+      </ul>
+      <p>Prévoyez du temps pour ce passage. Un premier refus n'a rien d'anormal ; il se corrige et se représente.</p>
+
+      <h3>Une application n'est pas un livrable fini</h3>
+      <p>C'est la différence la plus mal anticipée avec un site. Un site livré continue de fonctionner sans qu'on y touche. Une application vit dans un environnement qui bouge :</p>
+      <ul>
+        <li>iOS et Android sortent une version majeure par an, et chaque magasin impose tôt ou tard de recompiler pour une version récente ;</li>
+        <li>les téléphones changent de format d'écran, et l'affichage se décale ;</li>
+        <li>l'abonnement développeur Apple se renouvelle, faute de quoi l'application disparaît du magasin.</li>
+      </ul>
+      <p>Budgétez la maintenance dès le départ. Une application abandonnée deux ans finit retirée, et il faut alors tout reprendre.</p>
+
+      <h3>Le poids, le réseau et la réalité marocaine</h3>
+      <p>Une partie de vos utilisateurs se connecte en 3G, avec un forfait compté et un téléphone de milieu de gamme. Trois conséquences concrètes : le poids au téléchargement décide d'une partie des installations, l'application doit rester utilisable hors ligne pour ce qui a déjà été chargé, et les écrans doivent tenir sur un appareil âgé de quatre ans.</p>
+      <p>C'est aussi pour cela que les images embarquées se compressent avant d'être intégrées : <a href="outil-convertisseur-webp.html">le convertisseur</a> sert autant ici que sur un site.</p>
+
+      <h2>Questions fréquentes</h2>
+      <div class="o-faq">
+        <details>
+          <summary>Site mobile ou application&nbsp;: comment choisir&nbsp;?</summary>
+          <p>Si vous ne pouvez pas expliquer pourquoi un client rouvrirait l'application trois fois dans le mois, commencez par un site rapide. Une application se justifie par la répétition d'usage : compte client, suivi, réservation, outil de terrain. Pour une vitrine ou un catalogue consulté une fois, elle coûte cher pour rien.</p>
+        </details>
+        <details>
+          <summary>Faut-il développer deux fois, pour iOS et Android&nbsp;?</summary>
+          <p>Non. Une base de code commune produit les deux applications, ce qui divise le coût et garde les deux versions identiques. Restent quelques ajustements propres à chaque système, sur les notifications et les conventions d'interface.</p>
+        </details>
+        <details>
+          <summary>Qui possède les comptes App Store et Google Play&nbsp;?</summary>
+          <p>Vous. Les deux comptes développeur se créent à votre nom, avec vos accès. Une application publiée sous le compte d'un prestataire ne vous appartient pas vraiment : vous ne pouvez ni la mettre à jour ni la transférer sans lui.</p>
+        </details>
+        <details>
+          <summary>Apple peut-il refuser mon application&nbsp;?</summary>
+          <p>Oui, et un premier refus n'a rien d'anormal. Les motifs les plus courants : une fonction incomplète, un compte de test qui ne fonctionne pas pour le relecteur, une politique de confidentialité absente, ou une application jugée trop proche d'un simple site encapsulé. Cela se corrige et se représente.</p>
+        </details>
+        <details>
+          <summary>Que coûte une application une fois livrée&nbsp;?</summary>
+          <p>Contrairement à un site, elle ne s'arrête pas de coûter. L'abonnement développeur Apple se renouvelle chaque année, sans quoi l'application disparaît du magasin. Et chaque version majeure d'iOS ou d'Android finit par imposer une recompilation. Budgétez la maintenance dès le départ.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="bd-title">
   <div class="wrap">
     <div class="band-devis">

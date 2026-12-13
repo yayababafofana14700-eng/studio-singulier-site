@@ -110,6 +110,54 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Puis-je encaisser par carte bancaire sur Shopify au Maroc ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas avec Shopify Payments, qui n'est pas proposé au Maroc. Il faut passer par une passerelle : un contrat d'acceptation obtenu via votre banque, ou un prestataire marocain qui se branche sur Shopify. Beaucoup de boutiques ouvrent en paiement à la livraison et ajoutent la carte une fois le dossier bancaire abouti."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le paiement à la livraison est-il encore incontournable ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il domine toujours, parce qu'il ne demande aucune confiance préalable au client. Son coût se voit ailleurs : les colis refusés à la porte, payés en aller-retour, et la trésorerie immobilisée jusqu'au reversement. Un appel de confirmation avant expédition est la mesure qui fait le plus baisser les refus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel délai de rétractation dois-je accorder ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La loi 31-08 prévoit sept jours, sans justification ni pénalité, portés à trente jours si vous n'avez pas remis la confirmation écrite des informations exigées. Le remboursement doit intervenir au plus tard sous quinze jours. Certains produits échappent à ce droit : vérifiez pour votre catalogue."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quel taux de TVA appliquer sur mes produits ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depuis janvier 2026, deux taux seulement : 20 % et 10 %. Les anciens 7 % et 14 % ont été supprimés, et une boutique paramétrée en 2024 peut encore afficher un taux qui n'existe plus. Un catalogue qui mélange deux taux doit les ventiler ligne par ligne."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien de temps pour ouvrir la boutique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Trois à six semaines pour une boutique complète, tests de paiement compris. Le facteur déterminant n'est pas Shopify mais votre catalogue : photos, descriptions, variantes et prix. Cent références à décrire prennent plus de temps que la construction elle-même."
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="css/fonts.min.css?v=febdbe34">
 
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
@@ -118,6 +166,7 @@
 <link rel="stylesheet" href="css/patron-service.min.css?v=9f914e82">
 <link rel="stylesheet" href="css/scenes.min.css?v=23ef3e8c">
 <link rel="stylesheet" href="css/page-services.min.css?v=4a01d3e3">
+<link rel="stylesheet" href="css/outils.min.css?v=b4775eab">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9344973454063626" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -278,6 +327,76 @@
      Remplace le tableau a trois onglets qui vivait ici : il faisait doublon
      avec la page devis, seule a le porter desormais. Ce qui reste est une
      invitation, pas un formulaire — le visiteur choisit d y aller. -->
+<section class="section rule-top reveal" aria-labelledby="rep-title">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="eyebrow">Repères</p>
+      <h2 data-split id="rep-title">Vendre en ligne au Maroc, concrètement.</h2>
+    </div>
+    <div class="o-prose">
+      <h3>Encaisser au Maroc : le vrai sujet</h3>
+      <p>C'est ici que la plupart des projets calent, et rarement pour des raisons techniques. <strong>Shopify Payments n'est pas proposé au Maroc.</strong> Le bouton intégré que vous voyez dans tous les tutoriels étrangers n'existe pas pour vous. Il faut donc brancher autre chose.</p>
+      <ul>
+        <li><strong>Le paiement à la livraison.</strong> Il domine encore largement le commerce en ligne marocain, parce qu'il ne demande au client aucune confiance préalable. Son coût est ailleurs : les colis refusés à la porte, que vous payez en aller-retour, et la trésorerie immobilisée le temps du reversement.</li>
+        <li><strong>Une passerelle bancaire.</strong> Le paiement par carte passe par un contrat d'acceptation obtenu via votre banque. Comptez un dossier, un délai d'instruction, et une commission par transaction.</li>
+        <li><strong>Une passerelle tierce.</strong> Plusieurs acteurs marocains se branchent plus vite sur Shopify, avec une commission généralement supérieure. C'est le compromis entre délai et marge.</li>
+      </ul>
+      <p>La combinaison la plus courante : ouvrir en paiement à la livraison pour ne pas retarder le lancement, et ajouter la carte ensuite, une fois le dossier bancaire abouti. Une boutique qui attend sa passerelle pour ouvrir perd des mois.</p>
+
+      <h3>Réduire les refus à la livraison</h3>
+      <p>Un taux de refus à deux chiffres n'est pas une fatalité, c'est un symptôme. Ce qui le fait baisser :</p>
+      <ul>
+        <li><strong>Un appel de confirmation</strong> avant l'expédition. C'est la mesure la plus efficace, et de loin.</li>
+        <li><strong>Un numéro vérifié à la commande</strong>, par code reçu par message. Un numéro faux élimine une commande qui n'en était pas une.</li>
+        <li><strong>Des frais de livraison affichés tôt</strong>, pas découverts à la dernière étape. La mauvaise surprise au moment de payer est la première cause d'abandon de panier.</li>
+        <li><strong>Un délai annoncé et tenu.</strong> Un colis attendu sous 48 heures et livré au bout de six jours se refuse à la porte.</li>
+      </ul>
+
+      <h3>Ce que la loi 31-08 vous impose</h3>
+      <p>La vente à distance au Maroc est encadrée par la loi sur la protection du consommateur. Les points qui changent concrètement votre boutique :</p>
+      <ul>
+        <li><strong>Vous identifier avant la commande</strong> : dénomination, adresse, moyens de contact. Un simple formulaire ne suffit pas.</li>
+        <li><strong>Un droit de rétractation de sept jours</strong>, sans justification ni pénalité. Ce délai est porté à trente jours si vous n'avez pas remis au client la confirmation écrite des informations exigées.</li>
+        <li><strong>Un remboursement rapide</strong> en cas de rétractation, la loi fixant un délai maximal de quinze jours.</li>
+        <li><strong>Des exceptions produit par produit.</strong> Certains biens échappent à la rétractation ; vérifiez pour votre catalogue plutôt que de recopier une clause trouvée en ligne.</li>
+      </ul>
+      <p>Ces règles se traduisent par des pages réelles sur la boutique : conditions de vente, politique de retour, mentions légales. <a href="outil-mentions-legales.html">Notre générateur</a> couvre le volet données personnelles et loi 09-08.</p>
+
+      <h3>La TVA sur une boutique marocaine</h3>
+      <p>Depuis le 1<sup>er</sup> janvier 2026, le Code général des impôts ne retient plus que deux taux, <strong>20 % et 10 %</strong>. Les anciens 7 % et 14 % ont disparu : une boutique dont les fiches produits datent de 2024 affiche peut-être encore un taux qui n'existe plus.</p>
+      <p>Deux points de paramétrage : les prix affichés au particulier s'entendent toutes taxes comprises, et un catalogue qui mélange deux taux doit les ventiler, pas appliquer une moyenne. <a href="outil-tva.html">Notre calculateur</a> fait les deux sens du calcul.</p>
+
+      <h3>Shopify, ou autre chose ?</h3>
+      <p>Shopify se paie tous les mois et ne demande aucune maintenance : pas de mise à jour à surveiller, pas de serveur à sécuriser, pas de sauvegarde à organiser. Pour un catalogue de quelques dizaines à quelques milliers de références, c'est le chemin le plus court vers une boutique qui tourne.</p>
+      <p>Une solution auto-hébergée coûte moins en abonnement et davantage en temps : les mises à jour, la sécurité et les sauvegardes deviennent votre problème. Elle se justifie quand vous avez un besoin que Shopify ne couvre pas, ou une équipe technique pour la tenir.</p>
+
+      <h2>Questions fréquentes</h2>
+      <div class="o-faq">
+        <details>
+          <summary>Puis-je encaisser par carte bancaire sur Shopify au Maroc&nbsp;?</summary>
+          <p>Pas avec Shopify Payments, qui n'est pas proposé au Maroc. Il faut passer par une passerelle : un contrat d'acceptation obtenu via votre banque, ou un prestataire marocain qui se branche sur Shopify. Beaucoup de boutiques ouvrent en paiement à la livraison et ajoutent la carte une fois le dossier bancaire abouti.</p>
+        </details>
+        <details>
+          <summary>Le paiement à la livraison est-il encore incontournable&nbsp;?</summary>
+          <p>Il domine toujours, parce qu'il ne demande aucune confiance préalable au client. Son coût se voit ailleurs : les colis refusés à la porte, payés en aller-retour, et la trésorerie immobilisée jusqu'au reversement. Un appel de confirmation avant expédition est la mesure qui fait le plus baisser les refus.</p>
+        </details>
+        <details>
+          <summary>Quel délai de rétractation dois-je accorder&nbsp;?</summary>
+          <p>La loi 31-08 prévoit sept jours, sans justification ni pénalité, portés à trente jours si vous n'avez pas remis la confirmation écrite des informations exigées. Le remboursement doit intervenir au plus tard sous quinze jours. Certains produits échappent à ce droit : vérifiez pour votre catalogue.</p>
+        </details>
+        <details>
+          <summary>Quel taux de TVA appliquer sur mes produits&nbsp;?</summary>
+          <p>Depuis janvier 2026, deux taux seulement : 20 % et 10 %. Les anciens 7 % et 14 % ont été supprimés, et une boutique paramétrée en 2024 peut encore afficher un taux qui n'existe plus. Un catalogue qui mélange deux taux doit les ventiler ligne par ligne.</p>
+        </details>
+        <details>
+          <summary>Combien de temps pour ouvrir la boutique&nbsp;?</summary>
+          <p>Trois à six semaines pour une boutique complète, tests de paiement compris. Le facteur déterminant n'est pas Shopify mais votre catalogue : photos, descriptions, variantes et prix. Cent références à décrire prennent plus de temps que la construction elle-même.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="bd-title">
   <div class="wrap">
     <div class="band-devis">
