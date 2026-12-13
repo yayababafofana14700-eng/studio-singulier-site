@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculateur de TVA — Maroc et France, HT vers TTC</title>
-<meta name="description" content="Calculez la TVA dans les deux sens : du hors taxe au toutes taxes comprises et inversement. Taux marocains (20, 14, 10, 7 %) et français. Gratuit, instantané.">
+<meta name="description" content="Calculez la TVA dans les deux sens, du hors taxe au TTC et inversement. Taux marocains à jour pour 2026, 20 % et 10 %, et taux français. Gratuit, sans inscription.">
 <link rel="canonical" href="https://www.apexwebstudio.studio/outil-tva.html">
 
 <meta property="og:title" content="Calculateur de TVA — Maroc et France">
@@ -61,8 +61,12 @@
   "mainEntity": [
     { "@type": "Question", "name": "Comment retrouver le montant hors taxe à partir du TTC ?",
       "acceptedAnswer": { "@type": "Answer", "text": "On divise le montant TTC par 1 plus le taux. À 20 %, le hors taxe vaut le TTC divisé par 1,20. L'erreur la plus courante consiste à retirer 20 % du TTC, ce qui donne un résultat trop bas : retirer 20 % de 1 200 donne 960, alors que le hors taxe réel est 1 000." } },
-    { "@type": "Question", "name": "Quels sont les taux de TVA au Maroc ?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Le droit marocain prévoit un taux normal de 20 % et des taux réduits de 14 %, 10 % et 7 %. Le taux applicable dépend de la nature exacte de l'opération, et la loi de finances le fait évoluer d'une année sur l'autre : vérifiez le vôtre auprès de la Direction générale des impôts." } },
+    { "@type": "Question", "name": "Quels sont les taux de TVA au Maroc en 2026 ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Deux taux, et deux seulement : 20 % et 10 %. L'article 99 du Code général des impôts les fixe, les articles 98 et 100 ont été abrogés. Les anciens taux de 7 % et 14 % ont disparu au terme de la réforme ouverte par la loi de finances 2024, dont le dernier palier est tombé le 1er janvier 2026." } },
+    { "@type": "Question", "name": "Les taux de 7 % et 14 % existent-ils encore ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Non. Ils ont été supprimés par paliers entre 2024 et 2026 : chaque opération qui en relevait a été ramenée à 10 % ou portée à 20 %. L'électricité est passée de 14 % à 20 %, le transport urbain de 14 % à 10 %, le sucre raffiné de 7 % à 10 %. Pour recalculer une facture antérieure, utilisez le champ Autre taux." } },
+    { "@type": "Question", "name": "Faut-il déclarer la TVA chaque mois ou chaque trimestre ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Le seuil est d'un million de dirhams de chiffre d'affaires taxable sur l'année écoulée. Au-dessus, la déclaration mensuelle est obligatoire, à déposer avant le 20 de chaque mois, ou avant la fin du mois par voie électronique. En dessous, la déclaration est trimestrielle, comme pour les saisonniers et les nouveaux contribuables." } },
     { "@type": "Question", "name": "Faut-il arrondir la TVA sur une facture ?",
       "acceptedAnswer": { "@type": "Answer", "text": "L'usage est de calculer la TVA sur le total hors taxe de la facture, puis d'arrondir ce montant unique, plutôt que d'arrondir ligne par ligne. Arrondir chaque ligne fait apparaître des écarts de quelques centimes sur une facture qui en comporte beaucoup." } }
   ]
@@ -207,8 +211,8 @@
         <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>
         </svg>
-        <span><strong>Le taux dépend de votre activité.</strong> Cet outil applique le taux que vous choisissez, il ne détermine pas lequel vous concerne. Au Maroc, vérifiez-le auprès de la
-        <a href="https://www.tax.gov.ma/" target="_blank" rel="noopener">Direction générale des impôts</a> ou de votre comptable : la loi de finances le fait évoluer chaque année.</span>
+        <span><strong>Le taux dépend de l'opération, pas de votre secteur.</strong> Cet outil applique le taux que vous choisissez, il ne détermine pas lequel vous concerne. Les deux taux marocains de 2026 sont préréglés&nbsp;; pour une facture antérieure à 2026, passez par le champ « Autre taux ». En cas de doute, la
+        <a href="https://www.tax.gov.ma/" target="_blank" rel="noopener">Direction générale des impôts</a> ou votre comptable tranchent.</span>
       </p>
 
       <noscript>
@@ -226,16 +230,83 @@
       <h3>Du TTC vers le hors taxe</h3>
       <p>C'est là qu'on se trompe. On ne retire pas 20 % du TTC, on divise par 1,20. Sur 1 200, retirer 20 % donnerait 960, alors que le hors taxe réel est 1 000. L'écart de 40 vient de ce que le pourcentage ne porte pas sur la même base : la TVA se calcule sur le hors taxe, pas sur le total.</p>
 
-      <h2>Les taux</h2>
-      <p><strong>Au Maroc</strong>, le taux normal est de 20 %, avec des taux réduits de 14 %, 10 % et 7 % selon la nature de l'opération. La loi de finances les fait évoluer : plusieurs taux réduits ont bougé ces dernières années dans le cadre de la réforme de la TVA.</p>
-      <p><strong>En France</strong>, le taux normal est de 20 %, avec des taux réduits de 10 %, 5,5 % et 2,1 %.</p>
-      <p>Dans les deux pays, c'est la nature précise du bien ou du service qui commande le taux, pas le secteur d'activité en général. Deux prestations voisines peuvent relever de taux différents.</p>
+      <h2>Les taux marocains en 2026</h2>
+      <p>Depuis le 1<sup>er</sup> janvier 2026, le Code général des impôts ne retient plus que <strong>deux taux : 20 % et 10 %</strong>. L'article 99 les fixe, les articles 98 et 100 ont été abrogés. Les taux de 7 % et de 14 %, que beaucoup de modèles de facture affichent encore, ont disparu.</p>
+      <p>C'est l'aboutissement de la réforme ouverte par la loi de finances 2024 : chaque opération qui relevait d'un taux intermédiaire a été ramenée vers 10 % ou poussée vers 20 %, par paliers d'un à deux points par an. Le dernier palier est tombé en janvier 2026.</p>
+
+      <h3>Ce qui relève du taux de 10&nbsp;%</h3>
+      <p>L'article 99-B dresse une liste fermée. Les cas les plus courants&nbsp;:</p>
+      <ul>
+        <li>l'hébergement, la restauration, et les prestations des exploitants de cafés ;</li>
+        <li>les opérations de banque et de crédit, les commissions de change ;</li>
+        <li>le transport urbain, et le transport routier de voyageurs et de marchandises ;</li>
+        <li>l'eau destinée aux réseaux publics, l'assainissement, la location du compteur d'eau ;</li>
+        <li>les panneaux photovoltaïques et les chauffe-eau solaires ;</li>
+        <li>le riz usiné, le sel de cuisine, les pâtes alimentaires, les huiles fluides alimentaires hors huile de palme, le sucre raffiné ;</li>
+        <li>les œuvres d'art, et les billets d'entrée aux musées, cinémas et théâtres ;</li>
+        <li>la voiture économique, les matières qui entrent dans sa fabrication et son montage ;</li>
+        <li>l'électricité d'origine renouvelable, vendue par le producteur ;</li>
+        <li>une longue liste de matériel agricole et d'engins de pêche, nommés un par un dans le texte.</li>
+      </ul>
+      <p>Tout le reste, s'il n'est ni exonéré ni hors champ, est à <strong>20 %</strong>. Un prestataire de services, un commerçant, une agence : 20 %, sauf à tomber dans l'une des lignes ci-dessus. C'est la nature exacte de l'opération qui commande, jamais le secteur : un hôtel facture ses chambres à 10 % et ses excursions à 20 %.</p>
+
+      <h3>Le courtier d'assurances, seul cas sans déduction</h3>
+      <p>Les prestations d'un agent démarcheur ou d'un courtier d'assurances, pour les contrats qu'il apporte à un assureur, sont à 10 % <strong>sans droit à déduction</strong>. Le courtier facture 10 % et ne récupère pas la TVA de ses propres achats. C'est le seul poste de l'article 99 construit ainsi.</p>
+
+      <h3>Ce qui a bougé entre 2024 et 2026</h3>
+      <p>Une facture d'il y a deux ans ne porte pas le taux d'aujourd'hui. Le calendrier était écrit dans l'article 247-XXXXI&nbsp;:</p>
+      <ul>
+        <li><strong>Électricité</strong> : 14 % jusqu'en 2023, puis 16 %, 18 %, et 20 % depuis janvier 2026. La location du compteur électrique a suivi le même chemin, de 7 % à 20 %.</li>
+        <li><strong>Transport urbain et transport routier</strong> : 14 %, puis 13 %, 12 %, et 10 % depuis janvier 2026.</li>
+        <li><strong>Autres transports de voyageurs et de marchandises</strong> : 14 %, puis 16 %, 18 %, et 20 % depuis janvier 2026.</li>
+        <li><strong>Sucre raffiné</strong> : 7 %, puis 8 %, 9 %, et 10 % depuis janvier 2026.</li>
+        <li><strong>Courtiers d'assurances</strong> : 14 %, puis 12 %, et 10 % depuis janvier 2025.</li>
+        <li><strong>Électricité renouvelable</strong> : 14 %, puis 12 %, et 10 % depuis janvier 2025.</li>
+      </ul>
+      <p>Pour recalculer une facture antérieure, le champ <strong>« Autre taux »</strong> du calculateur accepte n'importe quelle valeur, 7 % et 14 % compris.</p>
+
+      <h2>Mensuelle ou trimestrielle&nbsp;: laquelle vous concerne</h2>
+      <p>Au-delà d'un seuil, le Code ne laisse pas le choix. L'article 108 le pose en une ligne : <strong>un million de dirhams de chiffre d'affaires taxable</strong> sur l'année écoulée.</p>
+
+      <h3>Déclaration mensuelle, obligatoire</h3>
+      <ul>
+        <li>chiffre d'affaires taxable de l'année écoulée égal ou supérieur à 1 000 000 DH ;</li>
+        <li>toute personne sans établissement au Maroc qui y réalise des opérations imposables.</li>
+      </ul>
+      <p>Dépôt avant le 20 de chaque mois pour le mois précédent, avec le versement. En télédéclaration, le délai court jusqu'à l'expiration du mois : dix jours de plus.</p>
+
+      <h3>Déclaration trimestrielle</h3>
+      <ul>
+        <li>chiffre d'affaires taxable inférieur à 1 000 000 DH ;</li>
+        <li>établissements saisonniers, activités périodiques, opérations occasionnelles ;</li>
+        <li>nouveaux contribuables, pour l'année civile en cours.</li>
+      </ul>
+      <p>Dépôt avant le 20 du premier mois du trimestre pour le trimestre écoulé, ou avant la fin de ce premier mois en télédéclaration. Un contribuable trimestriel qui préfère le mensuel le demande <strong>avant le 31 janvier</strong>.</p>
+      <p>Un point que beaucoup de nouveaux inscrits manquent : le seuil se lit sur l'année <em>écoulée</em>. On démarre en trimestriel, on franchit le million en cours d'année, et on bascule en mensuel l'année suivante, pas au moment du franchissement.</p>
+
+      <h2>Deux taux sur la même facture</h2>
+      <p>Un taux moyen n'existe pas. L'article 112 impose de ventiler : la déclaration porte le chiffre d'affaires taxable <strong>par nature d'activité et par taux</strong>. Sur la facture, chaque ligne porte le sien, et la TVA totale est la somme des calculs séparés. Calculez chaque bloc à part dans l'outil, puis additionnez.</p>
+
+      <h2>Et en France</h2>
+      <p>Le taux normal est aussi de 20 %, avec trois taux réduits : 10 %, 5,5 % et 2,1 %. Le calcul ne change pas, seule la grille diffère ; basculez le sélecteur « Pays » pour l'obtenir.</p>
 
       <h2>Questions fréquentes</h2>
       <div class="o-faq">
         <details>
-          <summary>Comment retrouver le hors taxe à partir du TTC ?</summary>
+          <summary>Comment retrouver le montant hors taxe à partir du TTC&nbsp;?</summary>
           <p>On divise le TTC par 1 plus le taux. À 20 %, c'est le TTC divisé par 1,20. Retirer 20 % du TTC donne un résultat trop bas.</p>
+        </details>
+        <details>
+          <summary>Quels sont les taux de TVA au Maroc en 2026&nbsp;?</summary>
+          <p>Deux taux, et deux seulement : 20 % et 10 %. L'article 99 du Code général des impôts les fixe, les articles 98 et 100 ont été abrogés. Le taux de 10 % couvre une liste fermée d'opérations ; tout le reste, s'il n'est ni exonéré ni hors champ, est à 20 %.</p>
+        </details>
+        <details>
+          <summary>Les taux de 7&nbsp;% et 14&nbsp;% existent-ils encore&nbsp;?</summary>
+          <p>Non. Ils ont été supprimés par paliers entre 2024 et 2026 : chaque opération qui en relevait a été ramenée à 10 % ou portée à 20 %. L'électricité est passée de 14 % à 20 %, le transport urbain de 14 % à 10 %, le sucre raffiné de 7 % à 10 %. Pour une facture antérieure, utilisez le champ « Autre taux ».</p>
+        </details>
+        <details>
+          <summary>Faut-il déclarer la TVA chaque mois ou chaque trimestre&nbsp;?</summary>
+          <p>Le seuil est d'un million de dirhams de chiffre d'affaires taxable sur l'année écoulée. Au-dessus, la déclaration mensuelle est obligatoire, à déposer avant le 20 de chaque mois ou avant la fin du mois en télédéclaration. En dessous, elle est trimestrielle, comme pour les saisonniers et les nouveaux contribuables.</p>
         </details>
         <details>
           <summary>Faut-il arrondir la TVA sur une facture ?</summary>
@@ -327,7 +398,7 @@
 (function(){
   'use strict';
 
-  var TAUX = { ma: [20, 14, 10, 7], fr: [20, 10, 5.5, 2.1] };
+  var TAUX = { ma: [20, 10], fr: [20, 10, 5.5, 2.1] };
 
   var montant    = document.getElementById('montant');
   var devise     = document.getElementById('devise');
