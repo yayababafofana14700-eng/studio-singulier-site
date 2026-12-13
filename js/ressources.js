@@ -110,14 +110,21 @@
     hote.appendChild(ol);
     hote.hidden = false;
 
-    /* Chapitre actif : le dernier titre passé au-dessus de la ligne de
-       lecture, à un tiers de la fenêtre. Un IntersectionObserver seul se
-       trompe quand deux titres sont visibles en même temps. */
+    /* Chapitre actif : le dernier titre passé SOUS la barre de sommaire.
+       Une ligne proportionnelle (un tiers de la fenêtre) laissait le titre
+       suivant s'afficher en grand pendant que l'onglet précédent restait
+       allumé. La ligne se cale donc sur le bas du chrome fixe — en-tête plus
+       barre — mesuré à chaque passage, parce que la barre change de hauteur
+       quand les libellés se replient sur petit écran.
+       Un IntersectionObserver seul se tromperait quand deux titres sont
+       visibles en même temps. */
     var actif = -1, enAttente = false;
 
     function situer(){
       enAttente = false;
-      var ligne = window.scrollY + window.innerHeight * .34;
+      var ligne = window.scrollY + hote.getBoundingClientRect().height +
+                  (hote.offsetTop - hote.getBoundingClientRect().top >= 0
+                     ? parseFloat(getComputedStyle(hote).top) || 0 : 0) + 28;
       var i = 0;
       for(var k = 0; k < liens.length; k++){
         if(liens[k].h.getBoundingClientRect().top + window.scrollY <= ligne) i = k;
