@@ -238,6 +238,9 @@ function pose(k){
   try{ history.replaceState(null, '', '#' + k); }catch(e){}
 }
 pose((location.hash || '#a').slice(1));
+// Changer d'ancre ne recharge pas le document : sans cet ecouteur, ouvrir
+// .../comparatif-fonds.html#c depuis la page affichant #b ne change rien.
+addEventListener('hashchange', function(){ pose((location.hash || '#a').slice(1)); });
 addEventListener('keydown', function(e){
   var i = FONDS.map(function(f){return f.k;}).indexOf(document.body.dataset.fond);
   if(e.key === 'ArrowRight') pose(FONDS[(i + 1) % FONDS.length].k);
