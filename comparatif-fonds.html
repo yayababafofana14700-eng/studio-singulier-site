@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Comparatif des fonds — Studio Singulier</title>
+<link rel="stylesheet" href="css/fonts.min.css">
+<style>
+:root{
+  --bg:#0E0F11; --bg-2:#1A1D21; --fg:#EDE8DC; --fg-dim:#A3A6AB;
+  --signal:#F04A26; --signal-dim:#C13A1D;
+  --rule:rgba(237,232,220,.11); --r-media:6px; --r-pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;}
+html{background:var(--bg);}
+body{
+  margin:0; min-height:100dvh; color:var(--fg); background:transparent;
+  font-family:'Satoshi',system-ui,sans-serif; overflow-x:clip;
+}
+
+/* ---------- scene ---------- */
+.scene{position:relative; min-height:100dvh; display:grid; align-content:center; padding:0 7vw;}
+.fond{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; contain:strict;}
+.fond > *{position:absolute;}
+
+/* Tous les calques coexistent dans le DOM ; seul le variant actif s'affiche.
+   display:none plutot qu'opacity, pour qu'aucune animation ne tourne en
+   arriere-plan sur les variants caches et ne fausse la comparaison. */
+.fond > *{display:none;}
+[data-fond="a"] .b{display:block;}
+[data-fond="b"] .cone,[data-fond="b"] .voile{display:block;}
+[data-fond="c"] .drift,[data-fond="c"] .lueur{display:block;}
+[data-fond="d"] .maille,[data-fond="d"] .trame,[data-fond="d"] .voile{display:block;}
+[data-fond="e"] .photo,[data-fond="e"] .voile{display:block;}
+
+h1{
+  font-family:'Cabinet Grotesk','Satoshi',sans-serif; font-weight:800;
+  font-size:clamp(40px,5.6vw,72px); line-height:1.02; letter-spacing:-.025em;
+  margin:0 0 20px; max-width:16ch; text-wrap:balance;
+}
+h1 em{font-style:normal; color:var(--signal);}
+.lede{font-size:clamp(16px,1.2vw,19px); line-height:1.65; color:var(--fg-dim); max-width:46ch; margin:0 0 30px;}
+.cta{display:inline-flex; gap:12px;}
+.cta a{
+  display:inline-flex; align-items:center; padding:13px 26px; border-radius:var(--r-pill);
+  text-decoration:none; font-size:14.5px; font-weight:600; transition:transform .2s var(--ease);
+}
+.cta a:first-child{background:var(--signal); color:#fff;}
+.cta a:last-child{border:1px solid var(--rule); color:var(--fg);}
+.cta a:hover{transform:translateY(-2px);}
+
+/* ---------- grain commun (celui du site) ---------- */
+.grain{
+  position:fixed; inset:0; z-index:5; pointer-events:none; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ======================================================================
+   A — BRAISES  (en ligne aujourd'hui)
+   Trois taches radiales floutees qui derivent. Mon implementation.
+   ====================================================================== */
+[data-fond="a"] .b{border-radius:50%; filter:blur(90px);}
+[data-fond="a"] .b1{width:52vmax;height:52vmax;top:-18vmax;left:-10vmax;
+  background:radial-gradient(circle,rgba(240,74,38,.16),transparent 68%);
+  animation:derA 54s var(--ease) infinite alternate;}
+[data-fond="a"] .b2{width:44vmax;height:44vmax;top:22vmax;right:-16vmax;
+  background:radial-gradient(circle,rgba(237,232,220,.07),transparent 66%);
+  animation:derB 71s var(--ease) infinite alternate;}
+[data-fond="a"] .b3{width:38vmax;height:38vmax;bottom:-14vmax;left:28vmax;
+  background:radial-gradient(circle,rgba(193,58,29,.13),transparent 70%);
+  animation:derC 63s var(--ease) infinite alternate;}
+@keyframes derA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14vmax,9vmax,0) scale(1.18)}}
+@keyframes derB{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-12vmax,-11vmax,0) scale(.9)}}
+@keyframes derC{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(10vmax,-8vmax,0) scale(1.14)}}
+
+/* ======================================================================
+   B — AURORE CONIQUE  (technique relevee dans le guide)
+   conic-gradient en rotation lente sous un flou massif. C'est la facon
+   la moins chere d'obtenir une aurore : le degrade conique produit une
+   variation continue de teinte qu'aucune pile de radiales ne donne.
+   ====================================================================== */
+[data-fond="b"] .cone{
+  width:150vmax; height:150vmax; top:50%; left:50%; margin:-75vmax 0 0 -75vmax;
+  background:conic-gradient(from 0deg,
+    #0E0F11 0deg, var(--signal-dim) 48deg, #0E0F11 110deg,
+    #2A1C18 170deg, var(--signal) 232deg, #0E0F11 300deg, #0E0F11 360deg);
+  filter:blur(110px); opacity:.5;
+  animation:tourne 46s linear infinite;
+}
+[data-fond="b"] .voile{inset:0; background:
+  radial-gradient(130% 90% at 18% 20%, transparent 0%, rgba(14,15,17,.62) 62%, var(--bg) 100%);}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* ======================================================================
+   C — DEGRADE DERIVANT  (technique relevee dans le guide)
+   Degrade lineaire etire a 300 % dont on anime la position. Zero flou,
+   donc le moins cher de tous a l'affichage.
+   ====================================================================== */
+[data-fond="c"] .drift{
+  inset:0;
+  background:linear-gradient(120deg,#0E0F11,#2A1410,#1A1D21,#3A1A10,#0E0F11);
+  background-size:300% 300%;
+  animation:glisse 22s var(--ease) infinite alternate;
+}
+[data-fond="c"] .lueur{inset:0;
+  background:radial-gradient(70% 55% at 22% 18%, rgba(240,74,38,.17), transparent 70%);}
+@keyframes glisse{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+/* ======================================================================
+   D — MAILLE + GRAIN INTEGRE  (technique relevee dans le guide)
+   Radiales empilees, mais le grain est DANS la surface via un filtre SVG,
+   pas pose par-dessus. Le bruit suit alors la couleur au lieu de la salir.
+   ====================================================================== */
+[data-fond="d"] .maille{
+  inset:-12%;
+  background:
+    radial-gradient(at 22% 28%, rgba(240,74,38,.30), transparent 52%),
+    radial-gradient(at 78% 64%, rgba(193,58,29,.22), transparent 54%),
+    radial-gradient(at 54% 92%, rgba(237,232,220,.10), transparent 50%);
+  filter:url(#grainSurface) blur(26px);
+  animation:respire 38s var(--ease) infinite alternate;
+}
+[data-fond="d"] .trame{inset:0; opacity:.5; background-size:26px 26px;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(237,232,220,.055) 25px, rgba(237,232,220,.055) 26px),
+    repeating-linear-gradient(90deg, transparent, transparent 25px, rgba(237,232,220,.055) 25px, rgba(237,232,220,.055) 26px);
+  -webkit-mask-image:radial-gradient(118% 92% at 20% 0%, #000 0%, transparent 70%);
+          mask-image:radial-gradient(118% 92% at 20% 0%, #000 0%, transparent 70%);}
+[data-fond="d"] .voile{inset:0; background:
+  linear-gradient(180deg, transparent 0%, rgba(14,15,17,.35) 60%, rgba(14,15,17,.72) 100%);}
+@keyframes respire{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-4vmax,3vmax,0)}}
+
+/* ======================================================================
+   E — PHOTO REVELEE  (technique relevee chez aym-automation.com)
+   Image plein cadre sous un voile EN DEGRADE HORIZONTAL : noir a gauche
+   ou se pose le texte, image pleine a droite ou il n'y a rien a lire.
+   ====================================================================== */
+[data-fond="e"] .photo{
+  inset:0 0 auto 0; width:100%; height:min(104vh,1000px);
+  object-fit:cover; object-position:68% 38%; opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 97%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 97%);}
+[data-fond="e"] .voile{inset:0; background:
+  linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.5) 64%, var(--bg) 97%),
+  linear-gradient(90deg, rgba(14,15,17,.93) 0%, rgba(14,15,17,.78) 38%, rgba(14,15,17,.38) 68%, rgba(14,15,17,.2) 100%);}
+
+/* ---------- barre de choix ---------- */
+.barre{
+  position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:60;
+  display:flex; gap:5px; padding:6px; border-radius:var(--r-pill);
+  background:rgba(14,15,17,.84); border:1px solid var(--rule);
+  backdrop-filter:saturate(1.5) blur(16px); max-width:94vw; overflow-x:auto;
+}
+.barre button{
+  flex:0 0 auto; border:0; cursor:pointer; padding:9px 15px; border-radius:var(--r-pill);
+  background:transparent; color:var(--fg-dim); font:inherit; font-size:12.5px; font-weight:600;
+  white-space:nowrap; transition:all .2s var(--ease);
+}
+.barre button:hover{color:var(--fg);}
+.barre button[aria-pressed="true"]{background:var(--signal); color:#fff;}
+.fiche{
+  position:fixed; left:7vw; bottom:86px; z-index:60; max-width:40ch;
+  font-size:12.5px; line-height:1.6; color:var(--fg-dim);
+  font-family:'JetBrains Mono',ui-monospace,monospace;
+}
+.fiche b{color:var(--fg); font-weight:600; display:block; margin-bottom:4px;}
+.fiche i{font-style:normal; color:var(--signal);}
+@media (max-width:760px){
+  .fiche{left:5vw; right:5vw; max-width:none; bottom:92px; font-size:11.5px;}
+  .scene{padding:0 5vw;}
+}
+@media (prefers-reduced-motion:reduce){
+  .b,.cone,.drift,.maille{animation:none !important;}
+}
+</style>
+</head>
+<body data-fond="a">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grainSurface">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComposite operator="in" in2="SourceGraphic"/>
+    <feBlend in="SourceGraphic" mode="overlay"/>
+  </filter>
+</svg>
+
+<div class="fond" aria-hidden="true">
+  <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+  <div class="cone"></div>
+  <div class="drift"></div>
+  <div class="lueur"></div>
+  <div class="maille"></div><div class="trame"></div>
+  <img class="photo" src="assets/hero-casablanca.webp" alt="" width="1344" height="768">
+  <div class="voile"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="scene">
+  <h1>Nous construisons votre <em>présence digitale</em>.</h1>
+  <p class="lede">Sites web, applications mobiles, boutiques Shopify et cartes NFC — pour
+  aider les entreprises marocaines à se faire trouver, à convaincre, et à vendre.</p>
+  <div class="cta"><a href="#">Démarrer un projet</a><a href="#">Découvrir nos services</a></div>
+</main>
+
+<p class="fiche" id="fiche"></p>
+
+<nav class="barre" id="barre" aria-label="Choisir un fond"></nav>
+
+<script>
+var FONDS = [
+  {k:'a', n:'A · Braises',        s:'Mon implémentation, en ligne aujourd’hui',
+   t:'3 radiales floutées qui dérivent', p:'0 octet', c:'blur(90px) × 3 — le plus coûteux en GPU'},
+  {k:'b', n:'B · Aurore conique', s:'Technique relevée dans le guide',
+   t:'conic-gradient en rotation sous blur(110px)', p:'0 octet', c:'1 seul calque flouté, rotation GPU'},
+  {k:'c', n:'C · Dégradé dérivant', s:'Technique relevée dans le guide',
+   t:'linéaire étiré à 300 %, position animée', p:'0 octet', c:'aucun flou — le moins cher de tous'},
+  {k:'d', n:'D · Maille + grain',  s:'Technique relevée dans le guide',
+   t:'radiales + grain DANS la surface (filtre SVG)', p:'0 octet', c:'filtre SVG animé — lourd sur petit GPU'},
+  {k:'e', n:'E · Photo révélée',   s:'Technique relevée chez aym-automation.com',
+   t:'image + voile en dégradé horizontal', p:'45 Ko', c:'image statique, quasi gratuit'}
+];
+var barre = document.getElementById('barre'), fiche = document.getElementById('fiche');
+FONDS.forEach(function(f){
+  var b = document.createElement('button');
+  b.textContent = f.n; b.dataset.k = f.k;
+  b.setAttribute('aria-pressed', f.k === 'a');
+  b.onclick = function(){ pose(f.k); };
+  barre.appendChild(b);
+});
+function pose(k){
+  document.body.dataset.fond = k;
+  [].forEach.call(barre.children, function(b){ b.setAttribute('aria-pressed', b.dataset.k === k); });
+  var f = FONDS.filter(function(x){ return x.k === k; })[0];
+  fiche.innerHTML = '<b>' + f.s + '</b>' + f.t + '<br>poids <i>' + f.p + '</i> · ' + f.c;
+  try{ history.replaceState(null, '', '#' + k); }catch(e){}
+}
+pose((location.hash || '#a').slice(1));
+addEventListener('keydown', function(e){
+  var i = FONDS.map(function(f){return f.k;}).indexOf(document.body.dataset.fond);
+  if(e.key === 'ArrowRight') pose(FONDS[(i + 1) % FONDS.length].k);
+  if(e.key === 'ArrowLeft')  pose(FONDS[(i + FONDS.length - 1) % FONDS.length].k);
+});
+</script>
+</body>
+</html>
