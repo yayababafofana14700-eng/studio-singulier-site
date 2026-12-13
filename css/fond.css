@@ -1,0 +1,129 @@
+/* =========================================================================
+   FOND — profondeur derrière toute la page
+   -------------------------------------------------------------------------
+   Le site était un aplat #0E0F11 plus un grain fixe : rien ne bougeait,
+   rien n'avait de plan. Le dispositif vient de la référence ouverte par
+   Yahya (aym-automation.com) : un calque fixe plein cadre derrière tout,
+   recouvert d'un voile EN DÉGRADÉ DIRECTIONNEL.
+
+   Le voile directionnel est le vrai savoir-faire, pas l'image : il noircit
+   le côté où le texte se pose et laisse l'image pleine là où il n'y a rien
+   à lire. La lisibilité est obtenue par la composition, pas en baissant
+   l'opacité de toute l'image jusqu'à la rendre grise.
+
+   La référence expédie 3,8 Mo de vidéo d'aurore, puis la floute à 40px sur
+   ses pages de contenu. À ce rayon, la source est méconnaissable : ici les
+   pages intérieures n'ont donc aucun fichier, seulement trois braises en
+   dégradé radial qui dérivent. Zéro octet réseau. Seule l'accueil charge
+   une image, celle qui dormait déjà dans assets/.
+   ========================================================================= */
+
+/* Le fond passe de body à html. Un calque en z-index:-1 se peint au-dessus
+   du fond de html mais sous le contenu de body : sans ce déplacement, un
+   body opaque le masquerait entièrement. C'est le même montage que la
+   référence. */
+html{background:var(--bg);}
+body{background:transparent;}
+
+.fond{
+  position:fixed; inset:0;
+  z-index:-1;
+  pointer-events:none;
+  overflow:hidden;
+  contain:strict;
+}
+
+/* ---------- braises ------------------------------------------------------
+   Trois taches radiales largement floutées qui dérivent. Seuls transform et
+   opacity sont animés : tout reste sur le compositeur, aucun relayout.
+   Les teintes ne sortent pas du système — l'accent --signal et deux neutres
+   chauds pris sur les surfaces élevées. Pas de violet emprunté. */
+.fond-braise{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  will-change:transform;
+}
+.fond-braise:nth-child(1){
+  width:52vmax; height:52vmax; top:-18vmax; left:-10vmax;
+  background:radial-gradient(circle, rgba(240,74,38,.16) 0%, rgba(240,74,38,0) 68%);
+  animation:derive-a 54s var(--ease) infinite alternate;
+}
+.fond-braise:nth-child(2){
+  width:44vmax; height:44vmax; top:22vmax; right:-16vmax;
+  background:radial-gradient(circle, rgba(237,232,220,.07) 0%, rgba(237,232,220,0) 66%);
+  animation:derive-b 71s var(--ease) infinite alternate;
+}
+.fond-braise:nth-child(3){
+  width:38vmax; height:38vmax; bottom:-14vmax; left:28vmax;
+  background:radial-gradient(circle, rgba(193,58,29,.13) 0%, rgba(193,58,29,0) 70%);
+  animation:derive-c 63s var(--ease) infinite alternate;
+}
+
+@keyframes derive-a{
+  from{transform:translate3d(0,0,0) scale(1);}
+  to  {transform:translate3d(14vmax,9vmax,0) scale(1.18);}
+}
+@keyframes derive-b{
+  from{transform:translate3d(0,0,0) scale(1.06);}
+  to  {transform:translate3d(-12vmax,-11vmax,0) scale(.9);}
+}
+@keyframes derive-c{
+  from{transform:translate3d(0,0,0) scale(.94);}
+  to  {transform:translate3d(10vmax,-8vmax,0) scale(1.14);}
+}
+
+/* ---------- photo, accueil seulement -------------------------------------
+   Masquée en dégradé vertical : l'image occupe le haut et meurt avant la
+   fin de la fenêtre, pour que le reste du site garde son identité sombre
+   au lieu de devenir un fond d'écran. */
+.fond-photo{
+  position:absolute; inset:0 0 auto 0;
+  height:min(104vh, 1000px);
+  width:100%;
+  object-fit:cover;
+  object-position:68% 38%;
+  opacity:.42;
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 44%, transparent 97%);
+          mask-image:linear-gradient(180deg, #000 0%, #000 44%, transparent 97%);
+}
+
+/* ---------- voile directionnel -------------------------------------------
+   Horizontal : protège la colonne de texte à gauche, laisse respirer à
+   droite. Vertical : raccorde au fond de page sous le premier écran. */
+.fond-voile{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.55) 62%, var(--bg) 96%),
+    linear-gradient(90deg,  rgba(14,15,17,.93) 0%, rgba(14,15,17,.80) 38%,
+                            rgba(14,15,17,.42) 66%, rgba(14,15,17,.24) 100%);
+}
+/* Sans photo, le voile horizontal écraserait les braises d'un seul côté :
+   on ne garde que le raccord vertical, bien plus léger. */
+.fond:not(.est-photo) .fond-voile{
+  background:linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.22) 58%, rgba(14,15,17,.52) 100%);
+}
+
+/* ---------- mouvement réduit ---------------------------------------------
+   Les braises restent, figées : la profondeur n'est pas du mouvement, et
+   la supprimer rendrait la page plus plate qu'avant pour les personnes qui
+   demandent moins d'animation. */
+@media (prefers-reduced-motion:reduce){
+  .fond-braise{animation:none;}
+  .fond-braise:nth-child(1){transform:translate3d(7vmax,4vmax,0) scale(1.09);}
+  .fond-braise:nth-child(2){transform:translate3d(-6vmax,-5vmax,0) scale(.98);}
+  .fond-braise:nth-child(3){transform:translate3d(5vmax,-4vmax,0) scale(1.04);}
+}
+
+/* ---------- petits écrans ------------------------------------------------
+   blur(90px) sur trois calques plein cadre coûte cher sur un Android milieu
+   de gamme. On réduit le rayon et on retire la braise la moins visible. */
+@media (max-width:760px){
+  .fond-braise{filter:blur(58px);}
+  .fond-braise:nth-child(3){display:none;}
+  .fond-photo{opacity:.3; object-position:62% 40%; height:min(78vh, 680px);}
+  .fond.est-photo .fond-voile{
+    background:
+      linear-gradient(180deg, rgba(14,15,17,.25) 0%, rgba(14,15,17,.72) 56%, var(--bg) 94%);
+  }
+}
