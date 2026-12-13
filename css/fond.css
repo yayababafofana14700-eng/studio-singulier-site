@@ -65,54 +65,46 @@ body{background:transparent;}
 }
 @keyframes tourne{ to{ transform:rotate(360deg); } }
 
-/* ---------- photo, accueil seulement -------------------------------------
-   Masquée en dégradé vertical : l'image occupe le haut et meurt avant la
-   fin de la fenêtre, pour que le reste du site garde son identité sombre
-   au lieu de devenir un fond d'écran. */
-.fond-photo{
-  position:absolute; inset:0 0 auto 0;
-  height:min(104vh, 1000px);
-  width:100%;
-  object-fit:cover;
-  object-position:68% 38%;
-  opacity:.42;
-  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 44%, transparent 97%);
-          mask-image:linear-gradient(180deg, #000 0%, #000 44%, transparent 97%);
+/* ---------- satin WebGL -------------------------------------------------
+   Portage du composant MIT de 21st.dev (voir js/fond-shader.js). Le script
+   n'insere son canvas que sur bureau, avec WebGL, hors mouvement reduit.
+   Tant qu'il ne l'a pas fait, l'aurore conique dessous reste visible : la
+   page n'est jamais vide, et aucun saut n'a lieu a l'apparition du canvas
+   puisque les deux occupent la meme surface. */
+.fond-shader{position:absolute; inset:0;}
+.fond-canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+
+/* Le shader tourne : l'aurore conique n'a plus lieu d'etre, et le voile
+   passe a celui qui convient au satin. Selecteur de voisinage plutot que
+   :has(), pour ne rien demander au navigateur au-dela de CSS2. */
+.fond-shader.shader-actif ~ .fond-cone{display:none;}
+.fond-shader.shader-actif ~ .fond-voile{
+  background:radial-gradient(135% 95% at 16% 22%,
+    rgba(14,15,17,.62) 0%, rgba(14,15,17,.30) 58%, rgba(14,15,17,.72) 100%);
 }
 
-/* ---------- voile directionnel -------------------------------------------
-   Horizontal : protège la colonne de texte à gauche, laisse respirer à
-   droite. Vertical : raccorde au fond de page sous le premier écran. */
+/* ---------- voile ---------------------------------------------------------
+   Radial, decentre vers le haut a gauche : il laisse clair le coin ou rien
+   n'est ecrit et assombrit la colonne de texte. Le satin le remplace par le
+   sien quand il tourne (regle plus haut). */
 .fond-voile{
   position:absolute; inset:0;
-  background:
-    linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.55) 62%, var(--bg) 96%),
-    linear-gradient(90deg,  rgba(14,15,17,.93) 0%, rgba(14,15,17,.80) 38%,
-                            rgba(14,15,17,.42) 66%, rgba(14,15,17,.24) 100%);
-}
-/* Sans photo, le voile horizontal écraserait les braises d'un seul côté :
-   on ne garde que le raccord vertical, bien plus léger. */
-.fond:not(.est-photo) .fond-voile{
   background:radial-gradient(130% 90% at 18% 20%,
     transparent 0%, rgba(14,15,17,.62) 62%, var(--bg) 100%);
 }
 
 /* ---------- mouvement réduit ---------------------------------------------
-   Les braises restent, figées : la profondeur n'est pas du mouvement, et
-   la supprimer rendrait la page plus plate qu'avant pour les personnes qui
-   demandent moins d'animation. */
+   L'aurore reste, figee sur une position choisie. La profondeur n'est pas
+   du mouvement : la supprimer rendrait la page plus plate qu'avant pour
+   les personnes qui demandent moins d'animation. Le satin, lui, ne demarre
+   pas du tout dans ce cas. */
 @media (prefers-reduced-motion:reduce){
   .fond-cone{animation:none; transform:rotate(214deg);}
 }
 
 /* ---------- petits écrans ------------------------------------------------
-   blur(90px) sur trois calques plein cadre coûte cher sur un Android milieu
-   de gamme. On réduit le rayon et on retire la braise la moins visible. */
+   Le satin ne tourne pas sous 900 px : le telephone garde l'aurore, avec un
+   rayon de flou reduit et un calque elargi pour compenser. */
 @media (max-width:760px){
   .fond-cone{filter:blur(62px); width:190vmax; height:190vmax; margin:-95vmax 0 0 -95vmax;}
-  .fond-photo{opacity:.3; object-position:62% 40%; height:min(78vh, 680px);}
-  .fond.est-photo .fond-voile{
-    background:
-      linear-gradient(180deg, rgba(14,15,17,.25) 0%, rgba(14,15,17,.72) 56%, var(--bg) 94%);
-  }
 }
