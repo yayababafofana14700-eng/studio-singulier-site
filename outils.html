@@ -42,8 +42,11 @@
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Convertisseur d'images WebP", "url": "https://www.apexwebstudio.studio/outil-convertisseur-webp.html" },
-      { "@type": "ListItem", "position": 2, "name": "Générateur de QR code", "url": "https://www.apexwebstudio.studio/outil-qr-code.html" }
+      { "@type": "ListItem", "position": 1, "name": "Convertisseur et compresseur WebP", "url": "https://www.apexwebstudio.studio/outil-convertisseur-webp.html" },
+      { "@type": "ListItem", "position": 2, "name": "Générateur de pages légales", "url": "https://www.apexwebstudio.studio/outil-mentions-legales.html" },
+      { "@type": "ListItem", "position": 3, "name": "Générateur de QR code", "url": "https://www.apexwebstudio.studio/outil-qr-code.html" },
+      { "@type": "ListItem", "position": 4, "name": "Calculateur de TVA", "url": "https://www.apexwebstudio.studio/outil-tva.html" },
+      { "@type": "ListItem", "position": 5, "name": "Générateur de fiches de prospection", "url": "https://www.apexwebstudio.studio/outil-fiches-prospection.html" }
     ]
   }
 }
@@ -66,7 +69,7 @@
       "name": "Les outils de Studio Singulier sont-ils gratuits ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui. Les quatre outils sont gratuits et ne demandent ni compte, ni inscription, ni carte bancaire."
+        "text": "Oui, tous, et sans contrepartie cachée : ni compte à créer, ni inscription, ni carte bancaire, ni filigrane sur ce que vous produisez. Ils tournent dans votre navigateur, ce qui ne nous coûte aucun serveur."
       }
     },
     {
@@ -79,10 +82,26 @@
     },
     {
       "@type": "Question",
+      "name": "Puis-je m'en servir pour mes propres clients ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Une agence, un comptable ou un indépendant peut les utiliser dans son travail facturé, sans nous citer et sans nous demander quoi que ce soit. Ce que vous produisez vous appartient."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Y a-t-il une limite de taille ou de nombre ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aucune de notre fait, puisque rien ne passe par nos serveurs. La seule contrainte est la mémoire de votre appareil : sur un téléphone, convertissez les images par lots d'une dizaine."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Quels taux de TVA le calculateur applique-t-il ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Les taux marocains (20 %, 14 %, 10 %, 7 %) et français (20 %, 10 %, 5,5 %, 2,1 %), avec un champ de taux libre. L'outil applique le taux choisi et ne détermine pas lequel s'applique à une activité donnée."
+        "text": "Les deux taux marocains en vigueur depuis le 1er janvier 2026, 20 % et 10 %, et les taux français 20 %, 10 %, 5,5 % et 2,1 %. Un champ de taux libre couvre les anciens taux de 7 % et 14 %, supprimés par la réforme, pour recalculer une facture antérieure. L'outil applique le taux choisi et ne détermine pas lequel s'applique à une activité donnée."
       }
     },
     {
@@ -203,8 +222,8 @@
 
       <a class="outil-carte" href="outil-fiches-prospection.html">
         <span class="o-etiquette">Commercial</span>
-        <h3>G&eacute;n&eacute;rateur de fiches de prospection</h3>
-        <p>Un vrai tableur dans le navigateur, vingt-deux mod&egrave;les dont douze par m&eacute;tier, et une recherche d'&eacute;tablissements par ville ou par rayon. Export Excel et PDF.</p>
+        <h3>Générateur de fiches de prospection</h3>
+        <p>Un vrai tableur dans le navigateur, vingt-deux modèles dont douze par métier, et une recherche d'établissements par ville ou par rayon. Export Excel et PDF.</p>
         <span class="outil-carte-pied">Ouvrir l'outil <span class="arrow" aria-hidden="true">&rarr;</span></span>
       </a>
 
@@ -221,8 +240,51 @@
       <p>C'est un choix technique et pas un argument de façade. Un convertisseur d'images classique téléverse vos fichiers, les traite sur une machine distante et vous renvoie le résultat ; vos photos passent alors entre les mains d'un tiers. Nos outils, eux, utilisent les capacités de votre propre navigateur.</p>
       <p>La vérification est simple : chargez la page, coupez votre connexion internet, puis servez-vous de l'outil. Il continue de fonctionner, parce qu'il n'avait besoin de personne.</p>
 
+      <h2>Lequel prendre, selon ce que vous avez à faire</h2>
+      <p>Cinq outils, cinq questions auxquelles ils répondent :</p>
+      <ul>
+        <li><strong>« Mon site rame sur téléphone »</strong> → <a href="outil-convertisseur-webp.html">le convertisseur WebP</a>. Commencez par réduire la largeur, puis convertissez : c'est dans cet ordre que le gain est le plus fort.</li>
+        <li><strong>« Je lance mon site et il me faut des mentions légales »</strong> → <a href="outil-mentions-legales.html">le générateur de pages légales</a>, en version loi 09-08 si vous êtes au Maroc. Vérifiez au passage si votre hébergeur vous place en situation de transfert de données à l'étranger.</li>
+        <li><strong>« Je veux plus d'avis Google »</strong> → <a href="outil-qr-code.html">le générateur de QR code</a>, onglet avis. Exportez en SVG si le code part chez un imprimeur.</li>
+        <li><strong>« Je dois sortir un prix TTC pour un devis »</strong> → <a href="outil-tva.html">le calculateur de TVA</a>. Il porte les deux taux marocains de 2026, et l'explication de ce qui a changé depuis 2024.</li>
+        <li><strong>« Je dois démarcher et je n'ai pas de fichier »</strong> → <a href="outil-fiches-prospection.html">le générateur de fiches de prospection</a>. Il constitue la liste depuis OpenStreetMap et la structure dès le départ.</li>
+      </ul>
+      <p>Deux d'entre eux se complètent souvent : une fiche de prospection remplie appelle les règles de la loi 09-08, que le générateur de pages légales couvre côté déclaration CNDP.</p>
+
+      <h2>Questions fréquentes</h2>
+      <div class="o-faq">
+        <details>
+          <summary>Les outils de Studio Singulier sont-ils gratuits&nbsp;?</summary>
+          <p>Oui, tous, et sans contrepartie cachée : ni compte à créer, ni inscription, ni carte bancaire, ni filigrane sur ce que vous produisez. Ils tournent dans votre navigateur, ce qui ne nous coûte aucun serveur.</p>
+        </details>
+        <details>
+          <summary>Mes fichiers sont-ils envoyés sur un serveur&nbsp;?</summary>
+          <p>Non. Les images converties, les textes transformés en QR code et les informations saisies dans le générateur de pages légales restent sur votre appareil : le traitement a lieu dans le navigateur. Coupez votre connexion après le chargement de la page, les outils continuent de fonctionner. Seule exception, annoncée dans l'outil : le bouton « Trouver » des fiches de prospection interroge OpenStreetMap avec le métier et la zone que vous tapez.</p>
+        </details>
+        <details>
+          <summary>Puis-je m'en servir pour mes propres clients&nbsp;?</summary>
+          <p>Oui. Une agence, un comptable ou un indépendant peut les utiliser dans son travail facturé, sans nous citer et sans nous demander quoi que ce soit. Ce que vous produisez vous appartient.</p>
+        </details>
+        <details>
+          <summary>Quels taux de TVA le calculateur applique-t-il&nbsp;?</summary>
+          <p>Les deux taux marocains en vigueur depuis le 1<sup>er</sup> janvier 2026, 20 % et 10 %, et les taux français 20 %, 10 %, 5,5 % et 2,1 %. Un champ de taux libre couvre les anciens taux de 7 % et 14 %, supprimés par la réforme, pour recalculer une facture antérieure.</p>
+        </details>
+        <details>
+          <summary>Le générateur de pages légales couvre-t-il le droit marocain&nbsp;?</summary>
+          <p>Oui. Il produit des mentions fondées sur la loi marocaine n° 09-08 relative à la protection des données personnelles et la déclaration CNDP, ou sur le RGPD au choix. Les documents obtenus sont des modèles, pas un avis juridique.</p>
+        </details>
+        <details>
+          <summary>Y a-t-il une limite de taille ou de nombre&nbsp;?</summary>
+          <p>Aucune de notre fait, puisque rien ne passe par nos serveurs. La seule contrainte est la mémoire de votre appareil : sur un téléphone, convertissez les images par lots d'une dizaine.</p>
+        </details>
+        <details>
+          <summary>Qui édite ces outils&nbsp;?</summary>
+          <p>Studio Singulier, atelier de conception web à Casablanca. Contact : studiosingulier2026@gmail.com, +212 635 485 491.</p>
+        </details>
+      </div>
+
       <h2>Et ensuite</h2>
-      <p>D'autres outils viendront, notamment un simulateur du coût de création d'une entreprise au Maroc, pour lequel il n'existe aujourd'hui aucun équivalent sérieux. Si vous avez un besoin qui revient dans votre métier et qu'aucun outil ne couvre, <a href="devis.html">dites-le nous</a> : c'est comme ça que les quatre premiers sont nés.</p>
+      <p>D'autres outils viendront, notamment un simulateur du coût de création d'une entreprise au Maroc, pour lequel il n'existe aujourd'hui aucun équivalent sérieux. Si vous avez un besoin qui revient dans votre métier et qu'aucun outil ne couvre, <a href="devis.html">dites-le nous</a> : c'est comme ça que les précédents sont nés.</p>
 
       <div class="o-avis" style="margin-top:28px;">
         <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

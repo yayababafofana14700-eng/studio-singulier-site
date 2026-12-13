@@ -30,6 +30,29 @@
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Mes prospects partent-ils sur un serveur ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Non. La feuille vit dans le stockage local de votre navigateur et aucune de ses lignes ne sort. Une seule requête part, et seulement si vous appuyez sur Trouver : le métier et la zone que vous avez tapés, envoyés à OpenStreetMap. Revers de ce choix : le fichier vit sur cette machine et dans ce navigateur, exportez-le pour le garder ailleurs." } },
+    { "@type": "Question", "name": "D'où viennent les établissements trouvés ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "D'OpenStreetMap, la base cartographique libre alimentée par des contributeurs bénévoles. Les données sont sous licence ODbL et citables. Ce n'est pas une extraction de Google Maps, que Google interdit, et dont l'interface officielle se facture au millier de requêtes." } },
+    { "@type": "Question", "name": "Pourquoi si peu de numéros de téléphone ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Parce que ce champ dépend des contributeurs et reste peu rempli au Maroc. Sur un relevé des pharmacies de Casablanca, 202 établissements sont ressortis, 155 avec une adresse, 2 avec un numéro. Un téléphone manquant veut dire non renseigné dans la base, pas n'existe pas." } },
+    { "@type": "Question", "name": "À quoi sert une liste sans numéros, alors ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "À une tournée, pas à une session d'appels. Deux cents commerces nommés et situés, triés par quartier et exportés en PDF, c'est un itinéraire de terrain. Les numéros se relèvent sur place ou par le lien de recherche, et viennent compléter la même feuille." } },
+    { "@type": "Question", "name": "Puis-je reprendre un fichier Excel existant ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'import lit les fichiers Excel et CSV, et vous associez chaque colonne du fichier à une colonne de la feuille. Le dédoublonnage s'applique ensuite sur la colonne de votre choix." } },
+    { "@type": "Question", "name": "Les liens sont-ils cliquables dans les exports ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "En Excel et en PDF, oui : les sites, les adresses électroniques et les téléphones deviennent cliquables et passent en bleu souligné. Le CSV reste du texte brut, car le format n'a aucune notion de lien." } },
+    { "@type": "Question", "name": "Ai-je le droit de démarcher les établissements trouvés ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Oui, en respectant la loi 09-08 : dire qui vous êtes et d'où vient le contact au premier appel, et cesser immédiatement à la première demande, qui n'a pas à être motivée pour de la prospection. Tenez une colonne Ne plus contacter plutôt que de supprimer la ligne." } }
+  ]
+}
+</script>
+
 <link rel="stylesheet" href="css/fonts.min.css?v=febdbe34">
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
 <link rel="stylesheet" href="css/pages.min.css?v=2c4c602c">
@@ -393,6 +416,57 @@ table.pgrid{border-collapse:separate;border-spacing:0;font-size:13px;table-layou
     <h2 style="font-size:clamp(20px,2.6vw,27px);letter-spacing:-.01em;margin:34px 0 14px">Ce qui est calculé, et ce qui ne l'est pas</h2>
     <p style="color:var(--fg-dim);line-height:1.75;margin-bottom:16px">Les fonctions d'enrichissement travaillent sur ce que vous avez déjà saisi : extraire un domaine depuis un site ou un email, normaliser un numéro au format international, repérer les doublons, vérifier qu'un email a une forme valide, calculer une relance à partir d'une date. Ce sont des opérations vérifiables.</p>
     <p style="color:var(--fg-dim);line-height:1.75">Une adresse email reconstituée à partir d'un prénom et d'un domaine reste une hypothèse : l'outil la souligne en pointillé et ne la présente jamais comme vérifiée. Aucune coordonnée n'est inventée. Une fusion entre deux feuilles recopie ce que vous avez déjà : elle ne va rien chercher dehors. Le bouton Trouver, lui, interroge OpenStreetMap et le dit avant de partir ; ce qu'il ramène vient de contributeurs bénévoles, avec les trous que cela suppose. Les sources de données externes, qui demandent un abonnement chez un fournisseur, ne sont pas branchées : l'emplacement existe dans le code, le bouton n'est pas affiché tant qu'il ne fait rien.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="font-size:clamp(20px,2.6vw,27px);letter-spacing:-.01em;margin-bottom:14px">Prospecter sans sortir de la loi 09-08</h2>
+    <p style="color:var(--fg-dim);line-height:1.75;margin-bottom:16px">Un fichier de prospection est un traitement de données à caractère personnel. Dès qu'une ligne porte le nom d'une personne, son portable ou son adresse électronique nominative, la <strong>loi 09-08</strong> s'applique, et la CNDP est l'autorité compétente. Le fait que ce soit du démarchage entre professionnels ne change rien : c'est la nature de la donnée qui compte, pas celle de l'interlocuteur.</p>
+    <p style="color:var(--fg-dim);line-height:1.75;margin-bottom:16px">Ce que cela implique, en pratique :</p>
+    <ul style="color:var(--fg-dim);line-height:1.75;margin:0 0 16px;padding-left:21px">
+      <li><strong>Le droit d'opposition joue sans motif.</strong> Pour la prospection, la personne n'a rien à justifier : elle demande, vous arrêtez. Prévoyez une colonne « Ne plus contacter » dès le premier jour, et ne supprimez pas la ligne — supprimée, elle reviendra au prochain import.</li>
+      <li><strong>Dites qui vous êtes, au premier contact.</strong> Le nom de l'entreprise, l'objet de l'appel, et d'où vient le numéro. « Votre fiche publique sur OpenStreetMap » est une réponse honnête, et elle désamorce la plupart des agacements.</li>
+      <li><strong>Un standard n'est pas un portable.</strong> Le numéro général d'un commerce publié sur sa devanture n'a pas le même statut que le mobile personnel d'un gérant trouvé ailleurs. Au doute, appelez le standard.</li>
+      <li><strong>Ne gardez pas ce qui ne sert plus.</strong> Un prospect qui a dit non il y a trois ans n'a aucune raison de rester dans votre fichier, sauf sur la liste des refus.</li>
+    </ul>
+    <p style="color:var(--fg-dim);line-height:1.75">C'est aussi pour cette raison que cet outil n'invente aucune coordonnée. Les adresses électroniques devinées à partir d'un prénom et d'un domaine sont soulignées en pointillé et ne sont jamais présentées comme vérifiées : écrire à une adresse reconstituée, c'est écrire à quelqu'un qui ne vous a rien donné. <a href="outil-mentions-legales.html" style="color:var(--signal-ink)">Notre générateur de pages légales</a> couvre le volet déclaration CNDP.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="font-size:clamp(20px,2.6vw,27px);letter-spacing:-.01em;margin-bottom:14px">Questions fréquentes</h2>
+    <div class="o-faq">
+      <details>
+        <summary>Mes prospects partent-ils sur un serveur&nbsp;?</summary>
+        <p>Non. La feuille vit dans le stockage local de votre navigateur et aucune de ses lignes ne sort. Une seule requête part, et seulement si vous appuyez sur « Trouver » : le métier et la zone que vous avez tapés, envoyés à OpenStreetMap. Revers de ce choix : le fichier vit sur cette machine et dans ce navigateur. Exportez-le pour le garder ailleurs.</p>
+      </details>
+      <details>
+        <summary>D'où viennent les établissements trouvés&nbsp;?</summary>
+        <p>D'OpenStreetMap, la base cartographique libre, alimentée par des contributeurs bénévoles. Les données sont sous licence ODbL et citables. Ce n'est pas une extraction de Google Maps, que Google interdit, et dont l'interface officielle se facture au millier de requêtes.</p>
+      </details>
+      <details>
+        <summary>Pourquoi si peu de numéros de téléphone&nbsp;?</summary>
+        <p>Parce que ce champ dépend des contributeurs, et reste peu rempli au Maroc. Sur un relevé des pharmacies de Casablanca, 202 établissements sont ressortis, 155 avec une adresse, 2 avec un numéro. Un téléphone manquant veut dire « non renseigné dans la base », pas « n'existe pas ». Chaque ligne reçoit un lien de recherche pour aller relever le contact.</p>
+      </details>
+      <details>
+        <summary>À quoi sert une liste sans numéros, alors&nbsp;?</summary>
+        <p>À une tournée, pas à une session d'appels. Deux cents commerces nommés et situés, triés par quartier et exportés en PDF, c'est un itinéraire de terrain. Les numéros se relèvent sur place ou par le lien de recherche, et viennent compléter la même feuille.</p>
+      </details>
+      <details>
+        <summary>Puis-je reprendre un fichier Excel existant&nbsp;?</summary>
+        <p>Oui. L'import lit les fichiers Excel et CSV, et vous associez chaque colonne du fichier à une colonne de la feuille. Le dédoublonnage s'applique ensuite sur la colonne de votre choix, ce qui règle le cas du classeur à trois onglets contradictoires.</p>
+      </details>
+      <details>
+        <summary>Les liens sont-ils cliquables dans les exports&nbsp;?</summary>
+        <p>En Excel et en PDF, oui : les sites, les adresses électroniques et les téléphones deviennent cliquables et passent en bleu souligné. Le CSV reste du texte brut : le format n'a aucune notion de lien, rien ne peut y être posé.</p>
+      </details>
+      <details>
+        <summary>Ai-je le droit de démarcher les établissements trouvés&nbsp;?</summary>
+        <p>Oui, en respectant la loi 09-08 : dire qui vous êtes et d'où vient le contact au premier appel, et cesser immédiatement à la première demande, qui n'a pas à être motivée pour de la prospection. Tenez une colonne « Ne plus contacter » plutôt que de supprimer la ligne.</p>
+      </details>
+    </div>
   </div>
 </section>
 
