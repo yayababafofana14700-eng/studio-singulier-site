@@ -104,6 +104,7 @@
 <link rel="stylesheet" href="css/pages.min.css?v=2c4c602c">
 <link rel="stylesheet" href="css/responsive.min.css?v=9464f0b5">
 <link rel="stylesheet" href="css/outils.min.css?v=25e2213f">
+<link rel="stylesheet" href="css/ressources.min.css?v=0d503b34">
 </head>
 <body>
 
@@ -160,96 +161,198 @@
 </div>
 
 <main id="top">
-<section class="section">
-  <div class="wrap" style="max-width:860px;">
+<div class="r-jauge" aria-hidden="true"></div>
 
-    <nav class="o-legende" aria-label="Fil d'Ariane" style="margin-bottom:14px;">
-      <a href="index.html" style="color:inherit;">Accueil</a>
-      <span aria-hidden="true">&rsaquo;</span>
-      <a href="ressources.html" style="color:inherit;">Ressources</a>
-      <span aria-hidden="true">&rsaquo;</span>
-      <span>AdSense</span>
+<section class="r-tete">
+  <div class="wrap">
+    <nav class="r-fil" aria-label="Fil d'Ariane">
+      <a href="ressources.html">&larr;&ensp;Toutes les ressources</a>
     </nav>
+    <p class="r-categorie">&Eacute;dition web</p>
+    <h1>AdSense nous a refus&eacute;s. Voici le motif exact.</h1>
+    <p class="lead">Demande rejet&eacute;e le 13 d&eacute;cembre 2026, motif « contenu &agrave; faible valeur informative ». Le motif ne figure dans aucun email. Ce guide dit o&ugrave; il se lit, ce qu'il mesure r&eacute;ellement, et montre nos pages compt&eacute;es une par une avant et apr&egrave;s.</p>
+    <ul class="r-meta">
+      <li><strong>12 min</strong> de lecture</li>
+      <li>13 d&eacute;cembre 2026</li>
+      <li>AdSense &middot; Indexation &middot; CSP</li>
+    </ul>
+  </div>
+</section>
 
-    <p class="eyebrow">Édition web &middot; 13 décembre 2026</p>
-    <h1>Faire accepter un site par AdSense</h1>
-    <p class="lead">Notre demande a été refusée le 13 décembre 2026. Motif : « contenu à faible valeur informative ». Ce texte raconte où ce motif se lit, ce qu'il mesure réellement, et ce que nous avons changé, avec les chiffres.</p>
+<nav class="r-chapitres" data-r-chapitres hidden aria-label="Sommaire de l'article"></nav>
 
-    <div class="o-pub" aria-hidden="true"></div>
+<section class="section" style="padding-top:clamp(44px,5vw,72px);">
+  <div class="wrap">
 
-    <div class="o-prose">
+    <div class="r-prose" data-r-corps>
 
-      <h2>Le motif ne figure dans aucun email</h2>
-      <p>Google envoie un message intitulé « Vous devez résoudre certains problèmes sur votre site avant de pouvoir y diffuser des annonces AdSense ». Nous l'avons ouvert en PDF puis dans son format d'origine, et nous en avons extrait le texte intégral : aucun motif. Le message annonce qu'un problème existe et renvoie vers le compte. C'est tout.</p>
-      <p>Le motif se lit à un seul endroit : <strong>AdSense &rsaquo; Sites &rsaquo; le nom de votre domaine</strong>. Une ligne « État détaillé » porte la raison exacte. Tant qu'on ne l'a pas ouverte, on corrige à l'aveugle, et c'est ainsi que des semaines se perdent à retoucher des balises alors que le reproche porte sur autre chose.</p>
+      <div class="r-encadre est-signal r-monte">
+        <span class="kicker">&Agrave; la fin, vous saurez</span>
+        <p>O&ugrave; lire le motif exact d'un refus, pourquoi l'email ne sert &agrave; rien, comment compter ce que Google compte, quelle mati&egrave;re utiliser sans en inventer, et quels en-t&ecirc;tes de s&eacute;curit&eacute; emp&ecirc;chent les annonces de s'afficher une fois accept&eacute;.</p>
+      </div>
 
-      <h2>Ce que « faible valeur informative » veut dire</h2>
-      <p>Ce n'est pas un jugement sur la qualité de l'écriture, ni sur le design. AdSense rémunère l'affichage d'annonces à des gens qui lisent une page. Un relecteur se pose donc une question simple : une fois les annonces posées, qu'est-ce que le visiteur est venu lire&nbsp;?</p>
-      <p>Un site de présentation répond mal à cette question. Il existe pour convaincre un prospect, pas pour informer un lecteur. Nos six pages de prestations faisaient exactement leur travail commercial, et aucun travail éditorial. C'est le cas le plus fréquent de ce refus : non pas un site mauvais, mais un site qui n'a rien à lire.</p>
+      <p>La r&eacute;ponse de Google tient en une phrase et ne dit pas o&ugrave; regarder. Nous avons mis une journ&eacute;e &agrave; trouver le motif r&eacute;el, puis trois jours &agrave; le traiter. Voici les deux, dans l'ordre.</p>
 
-      <h2>Les chiffres au moment du refus</h2>
-      <p>Première chose à faire : compter. Pas les caractères du code source, mais les mots réellement lus, navigation et pied de page exclus. Voici ce que nous avons mesuré le jour du refus.</p>
+      <div class="r-chiffres r-monte">
+        <div class="r-chiffre est-signal">
+          <span class="v" data-vers="295">295</span>
+          <span class="k">mots sur notre page de prestation la plus courte, le jour du refus</span>
+        </div>
+        <div class="r-chiffre">
+          <span class="v" data-vers="8000">8 000</span>
+          <span class="k">mots sur tout le site, libell&eacute;s de formulaires compris</span>
+        </div>
+        <div class="r-chiffre">
+          <span class="v"><span data-vers="10">10</span><em>&thinsp;/&thinsp;18</em></span>
+          <span class="k">pages index&eacute;es par Google au m&ecirc;me moment</span>
+        </div>
+        <div class="r-chiffre">
+          <span class="v">0</span>
+          <span class="k">page index&eacute;e par Bing, v&eacute;rifi&eacute; par deux requ&ecirc;tes</span>
+        </div>
+      </div>
+
+      <h2 data-court="L'email ne dit rien">Le motif ne figure dans aucun email</h2>
+      <p>Google envoie un message intitul&eacute; « Vous devez r&eacute;soudre certains probl&egrave;mes sur votre site avant de pouvoir y diffuser des annonces AdSense ». Nous l'avons ouvert en PDF puis dans son format d'origine, et nous en avons extrait le texte int&eacute;gral : <strong>aucun motif</strong>. Le message annonce qu'un probl&egrave;me existe et renvoie vers le compte. C'est tout.</p>
+
+      <div class="r-encadre r-monte">
+        <span class="kicker">O&ugrave; se trouve le motif</span>
+        <p><strong>AdSense &rsaquo; Sites &rsaquo; le nom de votre domaine.</strong> Une ligne « &Eacute;tat d&eacute;taill&eacute; » porte la raison exacte. Tant qu'on ne l'a pas ouverte, on corrige &agrave; l'aveugle &mdash; et c'est ainsi que des semaines se perdent &agrave; retoucher des balises alors que le reproche porte sur autre chose.</p>
+      </div>
+
+      <h2 data-court="Ce que &ccedil;a veut dire">Ce que « faible valeur informative » veut dire</h2>
+      <p>Ce n'est pas un jugement sur la qualit&eacute; de l'&eacute;criture, ni sur le design. AdSense r&eacute;mun&egrave;re l'affichage d'annonces &agrave; des gens qui lisent une page. Un relecteur se pose donc une question simple : une fois les annonces pos&eacute;es, qu'est-ce que le visiteur est venu lire&nbsp;?</p>
+      <p>Un site de pr&eacute;sentation r&eacute;pond mal &agrave; cette question. Il existe pour convaincre un prospect, pas pour informer un lecteur. Nos six pages de prestations faisaient exactement leur travail commercial, et aucun travail &eacute;ditorial.</p>
+
+      <p class="r-citation">Le nombre de mots n'est pas le crit&egrave;re. C'est son sympt&ocirc;me le plus mesurable.</p>
+
+      <h2 data-court="Les chiffres">Nos pages, compt&eacute;es avant et apr&egrave;s</h2>
+      <p>Premi&egrave;re chose &agrave; faire : compter. Pas les caract&egrave;res du code source, mais les mots r&eacute;ellement lus, navigation et pied de page exclus. Voici ce que nous avons mesur&eacute; le jour du refus, puis apr&egrave;s correction.</p>
+
+      <div class="r-tableau r-monte">
+        <div class="rouleau">
+          <table>
+            <caption>Pages de prestations &middot; mots lus, hors navigation</caption>
+            <thead>
+              <tr><th scope="col">Page</th><th scope="col" class="num">Avant</th><th scope="col" class="num">Apr&egrave;s</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Boutique Shopify</th><td class="num">295</td><td class="num gain">1&nbsp;201</td></tr>
+              <tr><th scope="row">Cartes NFC</th><td class="num">307</td><td class="num gain">1&nbsp;031</td></tr>
+              <tr><th scope="row">Applications mobiles</th><td class="num">322</td><td class="num gain">1&nbsp;037</td></tr>
+              <tr><th scope="row">Sites web</th><td class="num">334</td><td class="num gain">1&nbsp;220</td></tr>
+              <tr><th scope="row">Visibilit&eacute; locale</th><td class="num">335</td><td class="num gain">1&nbsp;159</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="r-tableau r-monte">
+        <div class="rouleau">
+          <table>
+            <caption>Pages d'outils &middot; mots lus, hors interface</caption>
+            <thead>
+              <tr><th scope="col">Page</th><th scope="col" class="num">Avant</th><th scope="col" class="num">Apr&egrave;s</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sommaire des outils</th><td class="num">550</td><td class="num gain">1&nbsp;062</td></tr>
+              <tr><th scope="row">Calculateur de TVA</th><td class="num">595</td><td class="num gain">1&nbsp;436</td></tr>
+              <tr><th scope="row">Convertisseur WebP</th><td class="num">746</td><td class="num gain">1&nbsp;587</td></tr>
+              <tr><th scope="row">G&eacute;n&eacute;rateur de QR code</th><td class="num">755</td><td class="num gain">1&nbsp;647</td></tr>
+              <tr><th scope="row">Pages l&eacute;gales</th><td class="num">938</td><td class="num gain">1&nbsp;723</td></tr>
+              <tr><th scope="row">Fiches de prospection</th><td class="num">1&nbsp;135</td><td class="num gain">1&nbsp;761</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>Onze pages publi&eacute;es pour un peu plus de huit mille mots, dont la moiti&eacute; en formulaires et en libell&eacute;s. Vu de l'ext&eacute;rieur, c'est une plaquette.</p>
+
+      <h2 data-court="Le pi&egrave;ge">Le pi&egrave;ge : ne pas produire du volume</h2>
+      <p>La r&eacute;action instinctive est de g&eacute;n&eacute;rer vingt articles pour remplir. Google appelle cette pratique <strong>l'abus de contenu &agrave; grande &eacute;chelle</strong>, et c'est le m&ecirc;me reproche en plus lourd. Un refus pour faible valeur informative se l&egrave;ve en &eacute;toffant ce qui existe. Une sanction pour contenu produit en masse, non.</p>
+      <p>La diff&eacute;rence ne tient pas au moyen employ&eacute; mais &agrave; l'origine de la mati&egrave;re. Un texte qui part d'un relev&eacute;, d'un texte de loi lu ou d'un cas trait&eacute; apporte quelque chose, quel que soit l'outil qui a aid&eacute; &agrave; le mettre en forme. Un texte qui paraphrase ce qui existe d&eacute;j&agrave; n'apporte rien, m&ecirc;me &eacute;crit &agrave; la main.</p>
+
+      <h2 data-court="O&ugrave; trouver la mati&egrave;re">O&ugrave; trouver de la mati&egrave;re sans en inventer</h2>
+      <p>Nous n'avons rien cr&eacute;&eacute; de nouveau : nous avons &eacute;crit ce que nous savions d&eacute;j&agrave; et qui n'&eacute;tait nulle part sur le site.</p>
       <ul>
-        <li><strong>Pages de prestations</strong> &mdash; boutique Shopify 295 mots, cartes NFC 307, applications mobiles 322, sites web 334, visibilité locale 335. Cinq pages sous le seuil de ce qu'on peut appeler un contenu.</li>
-        <li><strong>Pages d'outils</strong> &mdash; de 550 à 1 135 mots. Mieux, mais l'essentiel était de l'interface : des boutons, des champs, des libellés. Peu de texte suivi.</li>
-        <li><strong>Page d'accueil</strong> &mdash; 695 mots.</li>
+        <li><strong>Chaque outil cachait un mode d'emploi.</strong> Pourquoi r&eacute;duire la largeur d'une image avant de changer son format, et pas l'inverse. Pourquoi un QR code trop long devient illisible une fois imprim&eacute; en petit. Pourquoi une signature email en image dispara&icirc;t chez le destinataire.</li>
+        <li><strong>Chaque prestation cachait les questions des clients.</strong> Pourquoi Shopify Payments n'est pas disponible au Maroc et par quoi le remplacer. O&ugrave; poser une carte NFC pour qu'un iPhone la lise. Ce qui fait suspendre une fiche Google Business.</li>
+        <li><strong>Un texte de loi r&eacute;glait un point d'un coup.</strong> Notre calculateur de TVA annon&ccedil;ait quatre taux marocains. Le Code g&eacute;n&eacute;ral des imp&ocirc;ts 2026 n'en retient plus que deux : son article 99 fixe 20&nbsp;% et 10&nbsp;%, les articles 98 et 100 sont abrog&eacute;s. Le lire a corrig&eacute; une erreur et fourni quinze cents mots que presque aucune source francophone ne pr&eacute;sente correctement.</li>
       </ul>
-      <p>Soit onze pages publiées pour un peu plus de huit mille mots au total, dont la moitié en formulaires et en libellés. Vu de l'extérieur, c'est une plaquette.</p>
 
-      <h2>Le piège : ne pas produire du volume</h2>
-      <p>La réaction instinctive est de générer vingt articles pour remplir. Google appelle cette pratique l'abus de contenu à grande échelle, et c'est le même reproche en plus lourd. Un refus pour faible valeur informative se lève en étoffant ce qui existe. Une sanction pour contenu produit en masse, non.</p>
-      <p>La différence ne tient pas au moyen employé mais à l'origine de la matière. Un texte qui part d'un relevé, d'un texte de loi lu ou d'un cas traité apporte quelque chose, quel que soit l'outil qui a aidé à le mettre en forme. Un texte qui paraphrase ce qui existe déjà n'apporte rien, même écrit à la main.</p>
+      <div class="r-chiffres r-monte">
+        <div class="r-chiffre">
+          <span class="v"><span data-vers="5648">5 648</span></span>
+          <span class="k">mots sur les cinq pages de prestations, contre 1 593 avant</span>
+        </div>
+        <div class="r-chiffre">
+          <span class="v"><span data-vers="12059">12 059</span></span>
+          <span class="k">mots sur les huit pages d'outils, contre 6 494 avant</span>
+        </div>
+        <div class="r-chiffre est-signal">
+          <span class="v">0</span>
+          <span class="k">page nouvelle cr&eacute;&eacute;e pour y arriver</span>
+        </div>
+      </div>
 
-      <h2>Où trouver de la matière sans en inventer</h2>
-      <p>Nous n'avons rien créé de nouveau : nous avons écrit ce que nous savions déjà et qui n'était nulle part sur le site.</p>
-      <ul>
-        <li><strong>Chaque outil cachait un mode d'emploi.</strong> Pourquoi réduire la largeur d'une image avant de changer son format, et pas l'inverse. Pourquoi un QR code trop long devient illisible une fois imprimé en petit. Pourquoi une signature email en image disparaît chez le destinataire. Ces explications existaient dans nos têtes et dans nos échanges avec les clients ; elles n'existaient pas sur les pages.</li>
-        <li><strong>Chaque prestation cachait les questions des clients.</strong> Pourquoi Shopify Payments n'est pas disponible au Maroc et par quoi le remplacer. Où poser une carte NFC pour qu'un iPhone la lise. Ce qui fait suspendre une fiche Google Business. Nous répondons à ces questions au téléphone toutes les semaines.</li>
-        <li><strong>Un texte de loi réglait un point d'un coup.</strong> Notre calculateur de TVA annonçait quatre taux marocains. Le Code général des impôts 2026 n'en retient plus que deux : son article 99 fixe 20&nbsp;% et 10&nbsp;%, les articles 98 et 100 sont abrogés. Le lire a corrigé une erreur et fourni quinze cents mots de contenu que presque aucune source francophone ne présente correctement.</li>
-      </ul>
-      <p>Résultat mesuré sur les mêmes pages : les cinq pages de prestations sont passées de 1 593 à 5 648 mots au total, les huit pages d'outils de 6 494 à 12 059. Le site a doublé sans qu'une seule page nouvelle soit créée.</p>
-
-      <h2>Quatre défauts trouvés en chemin</h2>
-      <p>Étoffer une page oblige à la relire, et une relecture trouve des choses. Celles-ci étaient en ligne depuis des mois :</p>
-      <ul>
-        <li>Une page déclarait aux moteurs de recherche une liste de cinq questions fréquentes en données structurées, alors qu'<strong>aucune question n'était visible sur la page</strong>. Une déclaration sans contrepartie visible est précisément ce que Google sanctionne.</li>
-        <li>La même page annonçait <strong>deux outils sur cinq</strong> dans sa liste structurée.</li>
-        <li>Une réponse citait encore <strong>les taux de TVA supprimés</strong> par la réforme.</li>
+      <h2 data-court="Quatre d&eacute;fauts">Quatre d&eacute;fauts trouv&eacute;s en chemin</h2>
+      <p>&Eacute;toffer une page oblige &agrave; la relire, et une relecture trouve des choses. Celles-ci &eacute;taient en ligne depuis des mois.</p>
+      <ol class="r-etapes r-monte">
+        <li>Une page d&eacute;clarait aux moteurs de recherche une liste de cinq questions fr&eacute;quentes en donn&eacute;es structur&eacute;es, alors qu'<strong>aucune question n'&eacute;tait visible sur la page</strong>. Une d&eacute;claration sans contrepartie visible est pr&eacute;cis&eacute;ment ce que Google sanctionne.</li>
+        <li>La m&ecirc;me page annon&ccedil;ait <strong>deux outils sur cinq</strong> dans sa liste structur&eacute;e.</li>
+        <li>Une r&eacute;ponse citait encore <strong>les taux de TVA supprim&eacute;s</strong> par la r&eacute;forme de 2026.</li>
         <li>La description de partage de la page applications mobiles parlait de <strong>sites vitrine</strong> : un copier-coller depuis une autre page, jamais relu.</li>
-      </ul>
+      </ol>
 
-      <h2>L'indexation compte autant que le contenu</h2>
-      <p>Un relecteur AdSense ouvre votre site, mais il regarde aussi ce que les moteurs en connaissent. Au moment du refus, la Search Console déclarait <strong>dix pages indexées sur dix-huit connues</strong>, réparties en quatre motifs. Trois étaient des alias couverts par une balise canonique et une était une ancienne adresse redirigée &mdash; rien à corriger là. Les quatre autres manquaient vraiment : trois « détectées, actuellement non indexées » et une « explorée, actuellement non indexée ».</p>
-      <p>L'export de la Search Console portait, pour les trois premières, une date de dernière exploration au <strong>1<sup>er</sup> janvier 1970</strong> : la valeur par défaut, c'est-à-dire jamais explorées. La cause était dans notre pied de page, qui ne portait qu'un seul lien vers nos pages de prestations, sur cinq. Ces pages recevaient deux liens internes quand les pages de navigation en recevaient dix-huit. Un moteur explore en dernier ce que le site lui-même ne met pas en avant.</p>
-      <p>Côté Bing, le constat était plus net encore : deux requêtes de vérification, l'une par adresse exacte et l'autre par nom de domaine, ne renvoyaient <strong>aucun résultat</strong>. Pas de blocage, le fichier robots autorise tout et le robot reçoit bien les pages ; simplement un site neuf sans liens entrants, que Bing explore lentement.</p>
-      <p>Deux correctifs, dans cet ordre. Lier les pages orphelines depuis le pied de page de toutes les pages, pour qu'elles cessent d'être des culs-de-sac. Puis installer <a href="https://www.indexnow.org/" target="_blank" rel="noopener">IndexNow</a>, un protocole qui prévient Bing, Yandex et quelques autres dès la publication au lieu d'attendre leur passage. La clé de possession se dépose publiquement à la racine du site &mdash; c'est ce qui prouve que le domaine vous appartient. Google n'y participe pas : pour lui, il reste la demande d'indexation manuelle, une adresse à la fois.</p>
+      <h2 data-court="L'indexation">L'indexation compte autant que le contenu</h2>
+      <p>Un relecteur AdSense ouvre votre site, mais il regarde aussi ce que les moteurs en connaissent. Au moment du refus, la Search Console d&eacute;clarait <strong>dix pages index&eacute;es sur dix-huit connues</strong>, r&eacute;parties en quatre motifs. Trois &eacute;taient des alias couverts par une balise canonique et une &eacute;tait une ancienne adresse redirig&eacute;e &mdash; rien &agrave; corriger l&agrave;. Les quatre autres manquaient vraiment.</p>
+      <p>L'export de la Search Console portait, pour trois d'entre elles, une date de derni&egrave;re exploration au <strong>1<sup>er</sup> janvier 1970</strong> : la valeur par d&eacute;faut, c'est-&agrave;-dire jamais explor&eacute;es.</p>
 
-      <h2>Les en-têtes qui empêchent les annonces de s'afficher</h2>
-      <p>Celui-là ne concerne pas le refus, mais il se découvre au pire moment : une fois accepté, avec des emplacements qui restent vides. Si votre site publie une politique de sécurité du contenu, elle doit autoriser les domaines d'AdSense, sinon le navigateur bloque ses scripts.</p>
-      <p>Le domaine de diffusion des annonces ne suffit pas. AdSense charge aussi des scripts dits de qualité publicitaire, servis depuis un domaine distinct, et il faut les déclarer dans <code>script-src</code>, <code>img-src</code>, <code>connect-src</code> et <code>frame-src</code> à la fois. Un seul oubli, et une partie du système reste muette sans message clair.</p>
-      <p>Il reste un point que nous n'avons pas réglé, et autant le dire : notre <code>script-src</code> porte encore <code>'unsafe-inline'</code>, ce qui prive la politique de l'essentiel de son effet contre l'injection de script. Google documente ne prendre en charge qu'une politique stricte par nonce, et prévient qu'une liste de domaines peut cesser de fonctionner sans préavis. Le coût du passage est mesuré chez nous : sept blocs de script à sortir en fichiers et dix-huit attributs d'événement à reprendre, sur dix-huit pages. Ce sera fait, mais pas pendant un examen en cours.</p>
-      <p>Dernier piège de la même famille, trouvé chez nous : l'en-tête <code>Permissions-Policy</code> portait <code>geolocation=()</code>, qui coupe la géolocalisation pour toutes les origines, y compris la vôtre. Un de nos outils avait une fonction « autour de moi » qui ne pouvait pas fonctionner, et la console du navigateur le disait depuis le premier jour.</p>
+      <div class="r-encadre est-signal r-monte">
+        <span class="kicker">La cause &eacute;tait dans le pied de page</span>
+        <p>Il ne portait qu'un seul lien vers nos cinq pages de prestations. Ces pages recevaient <strong>deux liens internes</strong> quand les pages de navigation en recevaient <strong>dix-huit</strong>. Un moteur explore en dernier ce que le site lui-m&ecirc;me ne met pas en avant.</p>
+      </div>
 
-      <h2>La liste de contrôle</h2>
-      <p>Dans l'ordre où nous l'appliquerions pour un site à préparer :</p>
-      <ul>
-        <li>Compter les mots de chaque page, navigation et pied de page exclus. Toute page sous cinq cents mots est à traiter.</li>
-        <li>Pour chaque page, répondre à la question « qu'est-ce qu'on vient lire ici », et l'écrire.</li>
-        <li>Chercher la matière dans ce qu'on sait déjà : questions reçues, relevés faits, textes de loi lus. Pas dans ce qui se trouve en ligne.</li>
-        <li>Vérifier que toute donnée structurée déclarée correspond à quelque chose de visible sur la page.</li>
-        <li>Relire les descriptions de partage, page par page. Les copier-coller s'y logent.</li>
-        <li>Vérifier qu'aucune page ne reçoit moins de liens internes que les autres.</li>
-        <li>Regarder le rapport d'indexation, motif par motif, et exporter la liste des pages de chaque motif.</li>
-        <li>Prévenir les moteurs à chaque publication.</li>
-        <li>Si une politique de sécurité du contenu est en place, y déclarer les domaines d'AdSense, scripts de qualité publicitaire compris, avant de demander l'examen.</li>
-        <li>Lire le motif dans le compte, pas dans l'email, à chaque réponse de Google.</li>
-      </ul>
-      <p>Et une remarque de proportion pour finir : un site statique sans base de données et sans compte utilisateur ne se fait pas pirater par son code. Il se perd par le compte de son hébergeur, celui de son dépôt ou celui de son registraire. L'authentification à deux facteurs sur ces trois comptes vaut plus que tous les en-têtes.</p>
+      <p>C&ocirc;t&eacute; Bing, le constat &eacute;tait plus net encore : deux requ&ecirc;tes de v&eacute;rification, l'une par adresse exacte et l'autre par nom de domaine, ne renvoyaient <strong>aucun r&eacute;sultat</strong>. Pas de blocage &mdash; le fichier robots autorise tout et le robot re&ccedil;oit bien les pages. Simplement un site neuf sans liens entrants, que Bing explore lentement.</p>
+      <p>Deux correctifs, dans cet ordre. Lier les pages orphelines depuis le pied de page de toutes les pages, pour qu'elles cessent d'&ecirc;tre des culs-de-sac. Puis installer <a href="https://www.indexnow.org/" target="_blank" rel="noopener">IndexNow</a>, un protocole qui pr&eacute;vient Bing, Yandex et quelques autres d&egrave;s la publication au lieu d'attendre leur passage. La cl&eacute; de possession se d&eacute;pose publiquement &agrave; la racine du site &mdash; c'est ce qui prouve que le domaine vous appartient. Google n'y participe pas : pour lui, il reste la demande d'indexation manuelle, une adresse &agrave; la fois.</p>
 
-      <h2>Où nous en sommes</h2>
-      <p>Au 13 décembre 2026, le site est passé de onze à dix-neuf pages publiées et de huit mille à plus de vingt mille mots, sans article de remplissage. Le deuxième examen n'a pas encore été demandé : nous attendons que les pages ajoutées soient explorées, parce qu'un relecteur qui ouvre un site à moitié indexé voit moins de contenu qu'il n'en existe. Cette page sera reprise quand nous aurons la réponse, acceptation ou refus, avec le motif s'il y en a un.</p>
+      <h2 data-court="Les en-t&ecirc;tes">Les en-t&ecirc;tes qui emp&ecirc;chent les annonces de s'afficher</h2>
+      <p>Celui-l&agrave; ne concerne pas le refus, mais il se d&eacute;couvre au pire moment : une fois accept&eacute;, avec des emplacements qui restent vides. Si votre site publie une politique de s&eacute;curit&eacute; du contenu, elle doit autoriser les domaines d'AdSense, sinon le navigateur bloque ses scripts.</p>
+      <p>Le domaine de diffusion des annonces ne suffit pas. AdSense charge aussi des scripts dits de qualit&eacute; publicitaire, servis depuis un domaine distinct, et il faut les d&eacute;clarer dans <code>script-src</code>, <code>img-src</code>, <code>connect-src</code> et <code>frame-src</code> &agrave; la fois. Un seul oubli, et une partie du syst&egrave;me reste muette sans message clair.</p>
 
-      <h2>Questions fréquentes</h2>
+      <div class="r-encadre r-monte">
+        <span class="kicker">Ce que nous n'avons pas r&eacute;gl&eacute;</span>
+        <p>Notre <code>script-src</code> porte encore <code>'unsafe-inline'</code>, ce qui prive la politique de l'essentiel de son effet contre l'injection de script. Google documente ne prendre en charge qu'une politique stricte par nonce, et pr&eacute;vient qu'une liste de domaines peut cesser de fonctionner sans pr&eacute;avis.</p>
+        <p>Le co&ucirc;t du passage est mesur&eacute; chez nous : <strong>sept blocs de script</strong> &agrave; sortir en fichiers et <strong>dix-huit attributs d'&eacute;v&eacute;nement</strong> &agrave; reprendre, sur dix-huit pages. Ce sera fait, mais pas pendant un examen en cours.</p>
+      </div>
+
+      <p>Dernier pi&egrave;ge de la m&ecirc;me famille, trouv&eacute; chez nous : l'en-t&ecirc;te <code>Permissions-Policy</code> portait <code>geolocation=()</code>, qui coupe la g&eacute;olocalisation pour toutes les origines, y compris la v&ocirc;tre. Un de nos outils avait une fonction « autour de moi » qui ne pouvait pas fonctionner, et la console du navigateur le disait depuis le premier jour.</p>
+
+      <h2 data-court="La liste de contr&ocirc;le">La liste de contr&ocirc;le</h2>
+      <p>Dans l'ordre o&ugrave; nous l'appliquerions pour un site &agrave; pr&eacute;parer.</p>
+      <ol class="r-etapes r-monte">
+        <li><strong>Compter les mots de chaque page</strong>, navigation et pied de page exclus. Toute page sous cinq cents mots est &agrave; traiter.</li>
+        <li>Pour chaque page, r&eacute;pondre &agrave; la question <strong>« qu'est-ce qu'on vient lire ici »</strong>, et l'&eacute;crire.</li>
+        <li>Chercher la mati&egrave;re dans ce qu'on sait d&eacute;j&agrave; : questions re&ccedil;ues, relev&eacute;s faits, textes de loi lus. <strong>Pas dans ce qui se trouve en ligne.</strong></li>
+        <li>V&eacute;rifier que toute <strong>donn&eacute;e structur&eacute;e d&eacute;clar&eacute;e</strong> correspond &agrave; quelque chose de visible sur la page.</li>
+        <li>Relire les <strong>descriptions de partage</strong>, page par page. Les copier-coller s'y logent.</li>
+        <li>V&eacute;rifier qu'aucune page ne re&ccedil;oit <strong>moins de liens internes</strong> que les autres.</li>
+        <li>Regarder le <strong>rapport d'indexation</strong>, motif par motif, et exporter la liste des pages de chaque motif.</li>
+        <li><strong>Pr&eacute;venir les moteurs</strong> &agrave; chaque publication.</li>
+        <li>Si une politique de s&eacute;curit&eacute; du contenu est en place, y d&eacute;clarer <strong>les domaines d'AdSense</strong>, scripts de qualit&eacute; publicitaire compris, avant de demander l'examen.</li>
+        <li><strong>Lire le motif dans le compte</strong>, pas dans l'email, &agrave; chaque r&eacute;ponse de Google.</li>
+      </ol>
+
+      <div class="r-encadre r-monte">
+        <span class="kicker">Une remarque de proportion</span>
+        <p>Un site statique sans base de donn&eacute;es et sans compte utilisateur ne se fait pas pirater par son code. Il se perd par le compte de son h&eacute;bergeur, celui de son d&eacute;p&ocirc;t ou celui de son registraire. L'authentification &agrave; deux facteurs sur ces trois comptes vaut plus que tous les en-t&ecirc;tes.</p>
+      </div>
+
+      <h2 data-court="O&ugrave; nous en sommes">O&ugrave; nous en sommes</h2>
+      <p>Au 13 d&eacute;cembre 2026, le site est pass&eacute; de onze &agrave; dix-neuf pages publi&eacute;es et de huit mille &agrave; plus de vingt mille mots, sans article de remplissage. Le deuxi&egrave;me examen n'a pas encore &eacute;t&eacute; demand&eacute; : nous attendons que les pages ajout&eacute;es soient explor&eacute;es, parce qu'un relecteur qui ouvre un site &agrave; moiti&eacute; index&eacute; voit moins de contenu qu'il n'en existe.</p>
+      <p class="r-releve">Cette page sera reprise d&egrave;s que Google r&eacute;pondra, acceptation ou refus, avec le motif s'il y en a un.</p>
+
+      <h2 data-court="Questions">Questions fr&eacute;quentes</h2>
       <div class="o-faq">
         <details>
           <summary>Où se trouve le motif exact d'un refus AdSense&nbsp;?</summary>
@@ -281,11 +384,11 @@
         <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>
         </svg>
-        <span><strong>Un site à préparer, à reprendre ou à faire indexer&nbsp;?</strong>
-        C'est notre métier, à Casablanca. <a href="sites-web.html">Voir ce qu'on fait</a> ou <a href="devis.html">demander un devis</a>.</span>
+        <span><strong>Un site &agrave; pr&eacute;parer, &agrave; reprendre ou &agrave; faire indexer&nbsp;?</strong>
+        C'est notre m&eacute;tier, &agrave; Casablanca. <a href="sites-web.html">Voir ce qu'on fait</a> ou <a href="devis.html">demander un devis</a>.</span>
       </div>
 
-      <p class="o-legende" style="margin-top:26px;">Studio Singulier n'est lié ni à Google ni à aucune de ses filiales. « AdSense », « Google Search Console » et « Bing » sont des marques de leurs détenteurs respectifs, citées ici à seule fin de décrire les services concernés.</p>
+      <p class="o-legende" style="margin-top:26px;">Studio Singulier n'est li&eacute; ni &agrave; Google ni &agrave; aucune de ses filiales. « AdSense », « Google Search Console » et « Bing » sont des marques de leurs d&eacute;tenteurs respectifs, cit&eacute;es ici &agrave; seule fin de d&eacute;crire les services concern&eacute;s.</p>
     </div>
 
   </div>
@@ -328,6 +431,7 @@
 
 <script src="js/vendor/lenis.min.js?v=0bf174d3" defer></script>
 <script src="js/main.min.js?v=e3b487e0" defer></script>
+<script src="js/ressources.min.js?v=073003d2" defer></script>
 
 </body>
 </html>
