@@ -33,45 +33,37 @@ body{background:transparent;}
   contain:strict;
 }
 
-/* ---------- braises ------------------------------------------------------
-   Trois taches radiales largement floutées qui dérivent. Seuls transform et
-   opacity sont animés : tout reste sur le compositeur, aucun relayout.
-   Les teintes ne sortent pas du système — l'accent --signal et deux neutres
-   chauds pris sur les surfaces élevées. Pas de violet emprunté. */
-.fond-braise{
+/* ---------- aurore conique ----------------------------------------------
+   Un degrade CONIQUE en rotation lente sous un flou massif. Choisi par
+   Yahya contre trois autres candidats, sur maquette comparative.
+
+   Pourquoi conique et pas un empilement de radiales : un conique fait
+   varier la teinte en continu sur 360 degres, ce qu'aucune pile de taches
+   ne reproduit — c'est cette variation qui donne l'impression d'aurore.
+   La reference (aym-automation.com) obtient le meme resultat avec 3,8 Mo
+   de video. Ici, zero octet.
+
+   Les deux extremites du degrade valent --bg : sans cela une couture dure
+   apparait a 0 degre et tourne avec le calque. Le flou l'adoucirait, mais
+   mieux vaut ne pas la creer. */
+.fond-cone{
   position:absolute;
-  border-radius:50%;
-  filter:blur(90px);
+  width:150vmax; height:150vmax;
+  top:50%; left:50%; margin:-75vmax 0 0 -75vmax;
+  background:conic-gradient(from 0deg,
+    var(--bg)         0deg,
+    var(--signal-dim) 48deg,
+    var(--bg)         110deg,
+    #2A1C18           170deg,
+    var(--signal)     232deg,
+    var(--bg)         300deg,
+    var(--bg)         360deg);
+  filter:blur(110px);
+  opacity:.5;
+  animation:tourne 46s linear infinite;
   will-change:transform;
 }
-.fond-braise:nth-child(1){
-  width:52vmax; height:52vmax; top:-18vmax; left:-10vmax;
-  background:radial-gradient(circle, rgba(240,74,38,.16) 0%, rgba(240,74,38,0) 68%);
-  animation:derive-a 54s var(--ease) infinite alternate;
-}
-.fond-braise:nth-child(2){
-  width:44vmax; height:44vmax; top:22vmax; right:-16vmax;
-  background:radial-gradient(circle, rgba(237,232,220,.07) 0%, rgba(237,232,220,0) 66%);
-  animation:derive-b 71s var(--ease) infinite alternate;
-}
-.fond-braise:nth-child(3){
-  width:38vmax; height:38vmax; bottom:-14vmax; left:28vmax;
-  background:radial-gradient(circle, rgba(193,58,29,.13) 0%, rgba(193,58,29,0) 70%);
-  animation:derive-c 63s var(--ease) infinite alternate;
-}
-
-@keyframes derive-a{
-  from{transform:translate3d(0,0,0) scale(1);}
-  to  {transform:translate3d(14vmax,9vmax,0) scale(1.18);}
-}
-@keyframes derive-b{
-  from{transform:translate3d(0,0,0) scale(1.06);}
-  to  {transform:translate3d(-12vmax,-11vmax,0) scale(.9);}
-}
-@keyframes derive-c{
-  from{transform:translate3d(0,0,0) scale(.94);}
-  to  {transform:translate3d(10vmax,-8vmax,0) scale(1.14);}
-}
+@keyframes tourne{ to{ transform:rotate(360deg); } }
 
 /* ---------- photo, accueil seulement -------------------------------------
    Masquée en dégradé vertical : l'image occupe le haut et meurt avant la
@@ -101,7 +93,8 @@ body{background:transparent;}
 /* Sans photo, le voile horizontal écraserait les braises d'un seul côté :
    on ne garde que le raccord vertical, bien plus léger. */
 .fond:not(.est-photo) .fond-voile{
-  background:linear-gradient(180deg, rgba(14,15,17,0) 0%, rgba(14,15,17,.22) 58%, rgba(14,15,17,.52) 100%);
+  background:radial-gradient(130% 90% at 18% 20%,
+    transparent 0%, rgba(14,15,17,.62) 62%, var(--bg) 100%);
 }
 
 /* ---------- mouvement réduit ---------------------------------------------
@@ -109,18 +102,14 @@ body{background:transparent;}
    la supprimer rendrait la page plus plate qu'avant pour les personnes qui
    demandent moins d'animation. */
 @media (prefers-reduced-motion:reduce){
-  .fond-braise{animation:none;}
-  .fond-braise:nth-child(1){transform:translate3d(7vmax,4vmax,0) scale(1.09);}
-  .fond-braise:nth-child(2){transform:translate3d(-6vmax,-5vmax,0) scale(.98);}
-  .fond-braise:nth-child(3){transform:translate3d(5vmax,-4vmax,0) scale(1.04);}
+  .fond-cone{animation:none; transform:rotate(214deg);}
 }
 
 /* ---------- petits écrans ------------------------------------------------
    blur(90px) sur trois calques plein cadre coûte cher sur un Android milieu
    de gamme. On réduit le rayon et on retire la braise la moins visible. */
 @media (max-width:760px){
-  .fond-braise{filter:blur(58px);}
-  .fond-braise:nth-child(3){display:none;}
+  .fond-cone{filter:blur(62px); width:190vmax; height:190vmax; margin:-95vmax 0 0 -95vmax;}
   .fond-photo{opacity:.3; object-position:62% 40%; height:min(78vh, 680px);}
   .fond.est-photo .fond-voile{
     background:
