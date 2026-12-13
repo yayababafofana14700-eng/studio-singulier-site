@@ -62,10 +62,18 @@
   "mainEntity": [
     { "@type": "Question", "name": "Ce QR code va-t-il expirer ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Non. Le QR code produit ici contient directement votre information : le lien, le mot de passe du wifi ou vos coordonnées sont inscrits dans le dessin lui-même. Il ne passe par aucun service de redirection, donc rien ne peut cesser de fonctionner. Méfiez-vous des générateurs qui demandent un compte : ils produisent souvent un lien court qui leur appartient et qui peut être désactivé." } },
-    { "@type": "Question", "name": "Faut-il choisir le PNG ou le SVG ?",
+    { "@type": "Question", "name": "PNG ou SVG ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Le PNG convient pour un écran, un e-mail ou une publication sur les réseaux sociaux. Le SVG est un format vectoriel : il reste net à n'importe quelle taille, et c'est celui qu'il faut donner à un imprimeur pour une vitrine, un kakémono ou un chevalet de table." } },
     { "@type": "Question", "name": "Quelle taille d'impression pour qu'il soit lisible ?",
       "acceptedAnswer": { "@type": "Answer", "text": "La règle courante veut que le côté du QR code mesure au moins un dixième de la distance de lecture. Pour un autocollant lu à trente centimètres, trois centimètres de côté suffisent. Pour une vitrine lue à trois mètres, comptez trente centimètres. Gardez toujours une marge blanche autour du dessin." } },
+    { "@type": "Question", "name": "Puis-je mettre mon logo au centre ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Techniquement oui : la correction d'erreur tolère une petite occultation centrale. Mais chaque module masqué réduit la marge de lecture, et un QR code qui échoue une fois sur dix coûte plus cher qu'un logo. Si vous y tenez, testez sur plusieurs téléphones avant le tirage." } },
+    { "@type": "Question", "name": "Pourquoi mon QR code ne se lit-il pas une fois imprimé ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Trois causes, dans l'ordre : un contenu trop long, qui pousse l'encodeur vers une grille fine devenue illisible une fois réduite ; un support brillant qui renvoie la lumière dans l'objectif ; une marge blanche absente ou un support courbe. Raccourcissez l'adresse, imprimez sur un support mat et plat, et testez un exemplaire à la taille finale avant le tirage." } },
+    { "@type": "Question", "name": "Quel niveau de correction d'erreur utilise cet outil ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Le niveau M, qui reconstitue environ 15 % des données perdues. Une rayure ou une tache passent. En revanche les trois grands carrés des coins ne sont couverts par aucune redondance : un seul abîmé rend le code illisible." } },
+    { "@type": "Question", "name": "Le mot de passe du wifi est-il protégé ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Non, il est lisible par quiconque décode le QR code : c'est le fonctionnement normal du format. Réservez-le à un réseau invités, séparé de celui qui porte vos postes de travail et votre caisse. Sur un réseau configuré en WPA3 seul, certains téléphones échouent à se connecter : prévoyez un mode mixte WPA2 et WPA3." } },
     { "@type": "Question", "name": "Comment obtenir le lien pour les avis Google ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Depuis votre fiche d'établissement Google, ouvrez la section de demande d'avis : Google fournit un lien court dédié. Collez-le dans l'onglet Avis Google de cet outil. Le QR code obtenu amène le client directement sur le formulaire de notation." } }
   ]
@@ -78,7 +86,7 @@
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
 <link rel="stylesheet" href="css/pages.min.css?v=2c4c602c">
 <link rel="stylesheet" href="css/responsive.min.css?v=9464f0b5">
-<link rel="stylesheet" href="css/outils.min.css?v=7bc3dcdc">
+<link rel="stylesheet" href="css/outils.min.css?v=b4775eab">
 </head>
 <body>
 
@@ -317,6 +325,39 @@
       </ul>
       <p>Gardez la marge blanche autour du dessin : c'est elle qui permet au lecteur de repérer les bords. Et imprimez en foncé sur clair, jamais l'inverse, car de nombreux lecteurs ne gèrent pas l'inversion.</p>
 
+      <h2>Plus le contenu est long, plus le code est illisible</h2>
+      <p>Un QR code n'est pas une image à densité fixe. Chaque caractère ajouté pousse l'encodeur vers une <strong>version</strong> supérieure, c'est-à-dire une grille plus fine. Une version 2 fait 25 modules de côté, une version 10 en fait 57. Sur un autocollant de 3 cm, ces 57 modules mesurent chacun un demi-millimètre : l'imprimante bave, l'appareil photo ne distingue plus rien.</p>
+      <p>Le compteur sous l'aperçu affiche la version et le nombre de modules. Surveillez-le : <strong>restez sous la version 6</strong>, soit 41 modules, pour tout ce qui sera imprimé petit.</p>
+      <p>D'où une règle simple : raccourcissez l'adresse avant de générer. <code>monsite.ma/p</code> produit un code quatre fois plus lisible que <code>monsite.ma/categories/promotions/offre-du-mois?utm_source=affiche</code>. Les paramètres de suivi, en particulier, coûtent cher en modules pour un intérêt faible.</p>
+      <p>Cet encodeur s'arrête à la version 10, soit environ 210 caractères. Au-delà, il refuse plutôt que de produire un code qu'aucun téléphone ne lira.</p>
+
+      <h2>La correction d'erreur, et ce qu'elle ne pardonne pas</h2>
+      <p>Le format prévoit quatre niveaux de redondance. Cet outil utilise le niveau <strong>M</strong>, qui reconstitue environ 15 % des données perdues — le réglage retenu par la quasi-totalité des générateurs, parce qu'il tient l'équilibre entre robustesse et taille.</p>
+      <p>Concrètement : une rayure, une goutte de café ou un coin décollé passent. Ce qui ne passe pas :</p>
+      <ul>
+        <li><strong>Les trois grands carrés des coins.</strong> Ce sont les repères de détection : aucune redondance ne les couvre. Un seul abîmé, et le code est mort.</li>
+        <li><strong>La marge blanche.</strong> La norme exige un vide de <strong>quatre modules</strong> tout autour. Coller le code au bord d'une étiquette ou contre un texte, c'est lui retirer ce qui lui sert à trouver ses propres bords.</li>
+        <li><strong>L'inversion clair sur foncé.</strong> Beaucoup de lecteurs n'essaient même pas. Imprimez toujours en foncé sur clair.</li>
+      </ul>
+
+      <h2>Imprimer sans se tromper</h2>
+      <p>Les échecs de lecture tiennent rarement au fichier ; ils tiennent au support.</p>
+      <ul>
+        <li><strong>Mat plutôt que brillant.</strong> Un vernis ou un plastique brillant renvoie le flash et la lumière du plafonnier dans l'objectif. Sur un comptoir éclairé en spots, un autocollant brillant ne se lit pas.</li>
+        <li><strong>Plat plutôt que courbe.</strong> Sur une bouteille, un gobelet ou un poteau, la courbure déforme la grille. Au-delà de quelques degrés, les lecteurs décrochent.</li>
+        <li><strong>Du SVG pour l'impression.</strong> Le PNG est figé à sa définition ; agrandi chez l'imprimeur, il sort flou. Le SVG reste net à n'importe quelle taille.</li>
+        <li><strong>Noir sur blanc, vraiment.</strong> Un gris anthracite sur beige fonctionne à l'écran et échoue sur papier recyclé, où le contraste s'effondre.</li>
+      </ul>
+      <p>Et testez avant le tirage, pas après : imprimez un exemplaire à la taille finale, posez-le où il ira, et scannez-le avec un iPhone et un Android, dans la lumière du lieu. Un code qui marche sur votre écran de bureau ne prouve rien.</p>
+
+      <h2>Le contact&nbsp;: fiche vCard ou lien&nbsp;?</h2>
+      <p>L'onglet « Enregistrer un contact » inscrit la fiche entière dans le dessin : nom, téléphone, e-mail, société. L'avantage est réel — le contact s'enregistre sans réseau, et rien n'expire. Le coût aussi : une vCard complète dépasse vite 150 caractères et pousse le code vers les versions hautes.</p>
+      <p>Pour une carte de visite tenue en main, lue à 20 cm, la vCard passe sans problème. Pour un kakemono lu à trois mètres, mieux vaut un lien court vers une page de contact : moins de modules, des modules plus gros, et la possibilité de corriger un numéro après impression.</p>
+
+      <h2>Le wifi, et sa limite</h2>
+      <p>L'onglet wifi produit un code que l'appareil photo d'Android et celui d'iOS 11 et supérieur reconnaissent nativement : le téléphone propose de rejoindre le réseau, sans saisie.</p>
+      <p>Deux réserves. Le format d'origine prévoit WPA et WEP ; sur un réseau configuré en <strong>WPA3 seul</strong>, certains téléphones échouent, et il faut un mode mixte WPA2/WPA3. Et le mot de passe voyage en clair dans le dessin — quiconque photographie l'affichette le lit. Réservez ce code à un réseau invités, séparé de celui qui porte vos postes et votre caisse.</p>
+
       <h2>Le cas des avis Google</h2>
       <p>Un QR code posé sur le comptoir qui amène directement au formulaire de notation change le nombre d'avis reçus, parce qu'il supprime l'étape où le client doit chercher votre établissement. Récupérez le lien dédié dans votre fiche d'établissement, section de demande d'avis, puis collez-le dans l'onglet prévu.</p>
 
@@ -335,8 +376,24 @@
           <p>Techniquement oui, la correction d'erreur tolère une petite occultation centrale. Mais chaque module masqué réduit la marge de lecture, et un QR code qui échoue une fois sur dix coûte plus cher qu'un logo. Si vous y tenez, testez sur plusieurs téléphones.</p>
         </details>
         <details>
-          <summary>Le mot de passe du wifi est-il protégé ?</summary>
-          <p>Non, il est lisible par quiconque décode le QR code. C'est le fonctionnement normal de ce format. Réservez-le à un réseau invités, distinct de votre réseau de travail.</p>
+          <summary>Quelle taille d'impression pour qu'il soit lisible&nbsp;?</summary>
+          <p>Le côté doit mesurer au moins un dixième de la distance de lecture : 3 cm pour un autocollant lu à 30 cm, 10 cm pour une affichette au comptoir, 30 cm pour une vitrine lue depuis le trottoir. Gardez toujours une marge blanche de quatre modules tout autour.</p>
+        </details>
+        <details>
+          <summary>Pourquoi mon QR code ne se lit-il pas une fois imprimé&nbsp;?</summary>
+          <p>Trois causes, dans l'ordre : un contenu trop long, qui pousse l'encodeur vers une grille fine devenue illisible une fois réduite ; un support brillant qui renvoie la lumière dans l'objectif ; une marge absente ou un support courbe. Raccourcissez l'adresse, imprimez mat et plat, et testez un exemplaire à la taille finale avant le tirage.</p>
+        </details>
+        <details>
+          <summary>Quel niveau de correction d'erreur utilise cet outil&nbsp;?</summary>
+          <p>Le niveau M, qui reconstitue environ 15 % des données perdues. Une rayure ou une tache passent. En revanche les trois grands carrés des coins ne sont couverts par aucune redondance : un seul abîmé rend le code illisible.</p>
+        </details>
+        <details>
+          <summary>Comment obtenir le lien pour les avis Google&nbsp;?</summary>
+          <p>Depuis votre fiche d'établissement Google, ouvrez la section de demande d'avis : Google fournit un lien court dédié. Collez-le dans l'onglet « Demander un avis Google ». Le QR code obtenu amène le client directement sur le formulaire de notation.</p>
+        </details>
+        <details>
+          <summary>Le mot de passe du wifi est-il protégé&nbsp;?</summary>
+          <p>Non, il est lisible par quiconque décode le QR code : c'est le fonctionnement normal du format. Réservez-le à un réseau invités, séparé de celui qui porte vos postes de travail et votre caisse. Sur un réseau configuré en WPA3 seul, certains téléphones échouent à se connecter : prévoyez un mode mixte WPA2 et WPA3.</p>
         </details>
       </div>
 

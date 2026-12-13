@@ -66,6 +66,14 @@
       "acceptedAnswer": { "@type": "Answer", "text": "Entre 75 et 85 pour une photographie destinée à un site web. En dessous de 60, les aplats de couleur se dégradent visiblement. Au-dessus de 90, le poids augmente beaucoup pour un gain que l'œil ne perçoit plus." } },
     { "@type": "Question", "name": "Le WebP est-il lisible par tous les navigateurs ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Oui. Chrome, Firefox, Edge, Safari, Opera et les navigateurs mobiles Android et iOS lisent le WebP. Safari l'a adopté avec iOS 14 en 2020." } },
+    { "@type": "Question", "name": "Faut-il préférer l'AVIF au WebP ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "L'AVIF compresse vingt à trente pour cent mieux à qualité perçue égale, et Safari l'affiche depuis la version 16.4 parue en 2023. Mais son encodage est lent et aucun navigateur ne sait encore encoder en AVIF, ce qui empêche un outil local de le produire. Le WebP reste le bon choix par défaut." } },
+    { "@type": "Question", "name": "Faut-il redimensionner l'image en plus de la convertir ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Oui, et c'est le gain principal. Une photo de 4000 pixels convertie en WebP reste une photo de 4000 pixels, alors qu'elle s'affiche dans un bloc de 800. Comptez 1920 pixels pour une image pleine largeur, 1200 pour une illustration d'article, 800 dans une colonne de texte, 400 pour une vignette." } },
+    { "@type": "Question", "name": "Peut-on utiliser le WebP dans un e-mail ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Non. Outlook sur Windows s'appuie sur le moteur de rendu de Word, qui ignore le WebP : l'image n'apparaît pas du tout. Une signature ou une campagne e-mail reste en JPEG ou en PNG." } },
+    { "@type": "Question", "name": "La conversion efface-t-elle les données GPS de la photo ?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'image est redécoupée sur une zone de dessin, qui ne recopie ni le modèle d'appareil, ni la date, ni les coordonnées du lieu de prise de vue. L'orientation est préservée. En revanche la mention de copyright et le profil colorimétrique partent aussi." } },
     { "@type": "Question", "name": "Pourquoi mon PNG transparent devient-il blanc en JPEG ?",
       "acceptedAnswer": { "@type": "Answer", "text": "Le format JPEG ne gère pas la transparence : les zones transparentes sont remplies en blanc. Pour la conserver, choisissez WebP, qui la gère tout en restant beaucoup plus léger que le PNG." } }
   ]
@@ -90,7 +98,7 @@
 <link rel="stylesheet" href="css/style.min.css?v=a798cf8e">
 <link rel="stylesheet" href="css/pages.min.css?v=2c4c602c">
 <link rel="stylesheet" href="css/responsive.min.css?v=9464f0b5">
-<link rel="stylesheet" href="css/outils.min.css?v=7bc3dcdc">
+<link rel="stylesheet" href="css/outils.min.css?v=b4775eab">
 </head>
 <body>
 
@@ -238,6 +246,43 @@
         <li><strong>Sous 60</strong> — les dégradés se tachent. À réserver aux cas où le poids compte plus que l'image.</li>
       </ul>
 
+      <h2>La largeur compte plus que le format</h2>
+      <p>C'est le levier que presque tout le monde oublie. Une photo de 4 000 pixels de large convertie en WebP reste une photo de 4 000 pixels : vous avez gagné sur l'encodage, pas sur la quantité de pixels. Or votre visiteur la regarde dans un bloc de 800 pixels. Les 3 200 autres sont téléchargés puis jetés.</p>
+      <p>Le champ <strong>« Largeur maximale »</strong> de l'outil sert à ça. Les repères :</p>
+      <ul>
+        <li><strong>1 920 px</strong> pour une image qui occupe toute la largeur de l'écran ;</li>
+        <li><strong>1 200 px</strong> pour une illustration d'article ou une photo de réalisation ;</li>
+        <li><strong>800 px</strong> pour une image dans une colonne de texte ;</li>
+        <li><strong>400 px</strong> pour une vignette de galerie ou une photo d'équipe.</li>
+      </ul>
+      <p>Redimensionner à 1 200 puis encoder en WebP à 82, c'est souvent passer de 6 Mo à moins de 120 ko. La conversion seule n'en aurait retiré que la moitié.</p>
+
+      <h2>WebP ou AVIF&nbsp;?</h2>
+      <p>L'AVIF compresse mieux : à qualité perçue égale, comptez vingt à trente pour cent de moins qu'un WebP. Safari l'affiche depuis la version 16.4, sortie en 2023, et tous les navigateurs récents le lisent.</p>
+      <p>Deux raisons de rester au WebP malgré ça. L'encodage AVIF est lent — plusieurs secondes par image contre quelques dizaines de millisecondes — et aucun navigateur ne sait encore <em>encoder</em> en AVIF, ce qui empêche un outil comme celui-ci de le produire sans serveur. Et le parc installé reste plus large pour le WebP, qui remonte à 2010.</p>
+      <p>En pratique : WebP pour tout, AVIF quand chaque kilooctet se dispute et que vous avez une chaîne de build pour le générer.</p>
+
+      <h2>Où le WebP ne passe pas</h2>
+      <p>Trois endroits où il faut encore du JPEG ou du PNG :</p>
+      <ul>
+        <li><strong>Les e-mails.</strong> Outlook sur Windows s'appuie sur le moteur de rendu de Word, qui ignore le WebP : l'image n'apparaît pas. Une signature ou une campagne reste en JPEG ou en PNG.</li>
+        <li><strong>L'impression.</strong> La plupart des imprimeurs demandent du TIFF, du PDF ou du JPEG haute qualité. Le WebP est un format d'écran.</li>
+        <li><strong>Les logos et les icônes.</strong> Un tracé géométrique appartient au SVG, qui reste net à toutes les tailles et pèse moins qu'une image matricielle. Convertir un logo en WebP, c'est dégrader sans gagner.</li>
+      </ul>
+
+      <h2>Poser l'image correctement dans la page</h2>
+      <p>Un fichier allégé mal intégré ralentit encore la page. Trois réflexes :</p>
+      <ul>
+        <li><strong>Renseignez <code>width</code> et <code>height</code></strong> sur la balise image. Sans eux, le navigateur ignore la place à réserver et le contenu saute quand l'image arrive. Google mesure ce saut sous le nom de CLS.</li>
+        <li><strong>Ajoutez <code>loading="lazy"</code></strong> aux images situées sous la ligne de flottaison, jamais à celle du haut de page : la retarder dégrade la mesure du plus grand élément affiché.</li>
+        <li><strong>Servez plusieurs largeurs</strong> avec <code>srcset</code>, pour qu'un téléphone ne télécharge pas la version de bureau.</li>
+      </ul>
+
+      <h2>Les métadonnées disparaissent</h2>
+      <p>Une photo de téléphone embarque bien plus que des pixels : le modèle d'appareil, la date, et souvent les <strong>coordonnées GPS du lieu de prise de vue</strong>. Publier la photo brute d'un chantier ou d'un intérieur, c'est publier son adresse.</p>
+      <p>En redécoupant l'image sur une zone de dessin, cet outil ne recopie aucune de ces données : le fichier sortant ne contient que l'image. L'orientation, elle, est préservée — une photo prise en portrait ne bascule pas à l'horizontale, contrairement à ce que font les convertisseurs qui ignorent le marqueur d'orientation.</p>
+      <p>Revers de la médaille pour les photographes : la mention de copyright et le profil colorimétrique partent aussi. Pour un tirage, repartez du fichier d'origine.</p>
+
       <h2>Vos fichiers ne partent nulle part</h2>
       <p>La plupart des convertisseurs en ligne envoient vos images sur leurs serveurs, les traitent, puis vous renvoient le résultat. Vos photos passent alors entre les mains d'un tiers dont vous ne savez ni où il les stocke ni combien de temps.</p>
       <p>Cet outil fonctionne autrement. Votre navigateur décode l'image, la redessine sur une zone de dessin invisible et la réencode lui-même. Vérifiez-le : chargez cette page, coupez votre connexion, puis convertissez une image. Ça marche toujours.</p>
@@ -249,8 +294,28 @@
           <p>Non. La conversion se fait entièrement dans votre navigateur, par l'API canvas. Aucun fichier ne quitte votre appareil et nous n'en recevons aucune copie.</p>
         </details>
         <details>
+          <summary>Quelle qualité choisir pour le web&nbsp;?</summary>
+          <p>Entre 75 et 85 pour une photographie destinée à un site. En dessous de 60, les aplats de couleur se dégradent visiblement. Au-dessus de 90, le poids augmente beaucoup pour un gain que l'œil ne perçoit plus.</p>
+        </details>
+        <details>
           <summary>Le WebP est-il lisible par tous les navigateurs ?</summary>
           <p>Oui. Chrome, Firefox, Edge, Safari, Opera et les navigateurs mobiles Android et iOS l'affichent. Safari l'a adopté avec iOS 14, en 2020.</p>
+        </details>
+        <details>
+          <summary>Faut-il préférer l'AVIF au WebP&nbsp;?</summary>
+          <p>L'AVIF compresse vingt à trente pour cent mieux à qualité perçue égale, et Safari l'affiche depuis la version 16.4 parue en 2023. Mais son encodage est lent et aucun navigateur ne sait encore <em>encoder</em> en AVIF, ce qui empêche un outil local de le produire. Le WebP reste le bon choix par défaut.</p>
+        </details>
+        <details>
+          <summary>Faut-il redimensionner l'image en plus de la convertir&nbsp;?</summary>
+          <p>Oui, et c'est le gain principal. Une photo de 4 000 pixels convertie en WebP reste une photo de 4 000 pixels, alors qu'elle s'affiche dans un bloc de 800. Comptez 1 920 px pour une image pleine largeur, 1 200 pour une illustration d'article, 800 dans une colonne de texte, 400 pour une vignette.</p>
+        </details>
+        <details>
+          <summary>Peut-on utiliser le WebP dans un e-mail&nbsp;?</summary>
+          <p>Non. Outlook sur Windows s'appuie sur le moteur de rendu de Word, qui ignore le WebP : l'image n'apparaît pas du tout. Une signature ou une campagne e-mail reste en JPEG ou en PNG.</p>
+        </details>
+        <details>
+          <summary>La conversion efface-t-elle les données GPS de la photo&nbsp;?</summary>
+          <p>Oui. L'image est redécoupée sur une zone de dessin, qui ne recopie ni le modèle d'appareil, ni la date, ni les coordonnées du lieu de prise de vue. L'orientation, elle, est préservée. En revanche la mention de copyright et le profil colorimétrique partent aussi : pour un tirage, repartez du fichier d'origine.</p>
         </details>
         <details>
           <summary>Pourquoi mon PNG transparent devient-il blanc en JPEG ?</summary>
